@@ -1,8 +1,12 @@
 # ليبرو · Libero
 
-لعبة كورة للصحاب وهم قاعدين مع بعض. موبايل واحد، واللي ماسكه هو الحكم.
+لعبة كورة للصحاب وهم قاعدين مع بعض في القهوة. موبايل واحد، واللي ماسكه هو الحكم.
 
-A pass-and-play Arabic football auction game for friends. Static HTML/CSS/JS, no build step.
+**العب دلوقتي:** https://mahmoud-hany-ezzat.github.io/Libero/
+
+لفّوا العجلة، زايدوا على أساطير الكورة بـ١٠٠ مليون، واتفرجوا على الماتش بتعليق مصري.
+
+A pass-and-play Arabic football auction game for friends. Spin for a league, bid on all-time greats with a 100M budget, then watch a simulated match with live Egyptian-Arabic commentary. Static HTML/CSS/JS, no build step, no server.
 
 ## إزاي بتتلعب
 
@@ -27,9 +31,13 @@ python -m http.server 5173
 
 ## النشر على GitHub Pages
 
-1. ارفع الريبو على GitHub.
-2. من **Settings → Pages** اختار **Deploy from a branch**، والفرع `main`، والفولدر `/ (root)`.
-3. بعد دقيقة هتلاقي اللعبة على `https://<username>.github.io/<repo>/`.
+1. من **Settings → Pages** في الريبو اختار **Deploy from a branch**، والفرع `main`، والفولدر `/ (root)`، ودوس Save.
+2. بعد دقيقة أو اتنين اللعبة هتشتغل على https://mahmoud-hany-ezzat.github.io/Libero/
+3. أي push على `main` بعد كده بيتنشر لوحده.
+
+## البيانات بتتحفظ فين
+
+مفيش سيرفر. اللعيبة في `js/data.js`، وحالة الماتش الجاري بتتحفظ في `localStorage` على الموبايل نفسه بس.
 
 ## تعديل اللعيبة
 
