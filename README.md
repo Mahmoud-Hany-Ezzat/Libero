@@ -1,63 +1,89 @@
+<div align="center">
+
 # ليبرو · Libero
 
-لعبة كورة للصحاب وهم قاعدين مع بعض في القهوة. موبايل واحد، واللي ماسكه هو الحكم.
+**A football auction party game for friends, played in Arabic on one phone.**
 
-**العب دلوقتي:** https://mahmoud-hany-ezzat.github.io/Libero/
+لعبة مزاد كورة للصحاب: لفّوا العجلة، زايدوا على الأساطير، واتفرجوا على الماتش.
 
-لفّوا العجلة، زايدوا على أساطير الكورة بـ١٠٠ مليون، واتفرجوا على الماتش بتعليق مصري.
+[**▶ Play now**](https://mahmoud-hany-ezzat.github.io/Libero/)
 
-A pass-and-play Arabic football auction game for friends. Spin for a league, bid on all-time greats with a 100M budget, then watch a simulated match with live Egyptian-Arabic commentary. Static HTML/CSS/JS, no build step, no server.
+![HTML](https://img.shields.io/badge/HTML-static-e34f26)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)
+![No build](https://img.shields.io/badge/build-none-2ea44f)
+![Language](https://img.shields.io/badge/UI-Arabic%20(RTL)-0e7490)
 
-## إزاي بتتلعب
+</div>
 
-1. **العجلة:** لفّوا عشان تعرفوا الفئة: أوروبا، أفريقيا، دوري الأبطال، الدوري الأوروبي، الإنجليزي، الإسباني، أو الإيطالي.
-2. **الفريقين:** اكتبوا اسم كل فريق.
-3. **المزاد:** ١١ مزاد بالترتيب (حارس، ٤ دفاع، ٣ وسط، ٣ هجوم). كل فريق معاه ١٠٠ مليون.
-   الحكم بيدوس +١ / +٥ / +١٠ للفريق اللي بيزوّد، وبعدين «بيع».
-   الفريق الخسران بياخد **لعيب مجاني** بالقرعة من نفس المركز، وممكن يطلع أسطورة وممكن يطلع كارثة.
-   لو محدش زايد، اللعيب بيرجع للقرعة وكل فريق بياخد لعيب مجاني.
-4. **الماتش:** محاكاة ٩٠ دقيقة بتعليق مكتوب كبير عشان الحكم يقراه بصوت عالي. لو تعادل، فيه ضربات ترجيح.
-5. **بعد الماتش:** «ماتش العودة» بنفس التشكيلتين، أو «ماتش جديد» من العجلة.
+---
 
-التقدّم بيتحفظ في المتصفح، فلو الصفحة اتقفلت بالغلط هترجعوا مكان ما كنتم.
+## Overview
 
-## تشغيل محلي
+Libero is a pass-and-play game for a group sitting together, at a café or at home. One person holds the phone and acts as the referee. Two teams build an all-time XI through a live auction, then watch their squads play a simulated match with Egyptian-Arabic commentary that the referee reads out loud.
+
+Each round takes about 10–15 minutes. It runs in any modern mobile browser, with no install, no account and no server.
+
+## How to play
+
+| Step | What happens |
+| --- | --- |
+| **1. Spin** | A wheel picks the category: the best XI in the history of Europe, Africa, the Champions League, the Europa League, the Premier League, La Liga or Serie A. |
+| **2. Name the teams** | Each side enters a team name. |
+| **3. Auction** | 11 lots in order: goalkeeper, 4 defenders, 3 midfielders, 3 forwards. Each team starts with **100M**. The referee taps +1 / +5 / +10 for whichever team raises, then sells. |
+| **4. Free player** | The team that loses the lot gets a hidden free player from the same position. It can be a legend or a disaster. If nobody bids, both teams get a free player. |
+| **5. Kick-off** | Ratings are revealed and the match is simulated minute by minute: goals, saves, woodwork, cards, stoppage time, and a penalty shootout if it ends level. |
+| **6. Result** | Final score, goalscorers and player of the match. Play the return leg with the same squads or start again from the wheel. |
+
+## Features
+
+- **Seven categories** with around 300 players, from all-time greats to well-known flops.
+- **Auction built for one phone**: large bid buttons per team, undo, and a "no one wants him" option.
+- **Mystery free player**: a card flip reveals each free signing, weighted so legends happen but are not guaranteed.
+- **Match engine** driven by line strength (goalkeeper, defence, midfield, attack), with red cards that weaken the team.
+- **Read-aloud commentary** in large text, with ×1 / ×2 / ×4 speed and a skip-to-result button.
+- **Progress survives a refresh**: game state is kept in the browser's `localStorage`.
+- **Mobile first**: right-to-left layout, large touch targets, and respect for reduced-motion settings.
+
+## Run locally
+
+No dependencies. Serve the folder with any static server:
 
 ```powershell
 python -m http.server 5173
 ```
 
-وافتح `http://localhost:5173`.
+Then open <http://localhost:5173>.
 
-## النشر على GitHub Pages
+## Deployment
 
-1. من **Settings → Pages** في الريبو اختار **Deploy from a branch**، والفرع `main`، والفولدر `/ (root)`، ودوس Save.
-2. بعد دقيقة أو اتنين اللعبة هتشتغل على https://mahmoud-hany-ezzat.github.io/Libero/
-3. أي push على `main` بعد كده بيتنشر لوحده.
+The game is hosted on GitHub Pages from the `main` branch root. Every push to `main` is published automatically at
+<https://mahmoud-hany-ezzat.github.io/Libero/>.
 
-## البيانات بتتحفظ فين
+To host a fork: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
 
-مفيش سيرفر. اللعيبة في `js/data.js`، وحالة الماتش الجاري بتتحفظ في `localStorage` على الموبايل نفسه بس.
+## Customising players and categories
 
-## تعديل اللعيبة
+All data lives in [`js/data.js`](js/data.js). Each category has four lines (`GK`, `DEF`, `MID`, `FWD`), written as `Name:Rating` pairs separated by `|`:
 
-كل البيانات في [`js/data.js`](js/data.js). كل خط مكتوب كده:
-
-```
-"اسم اللعيب:التقييم|اسم تاني:التقييم"
+```js
+GK: 'جانلويجي بوفون:95|مانويل نوير:93|لوريس كاريوس:66'
 ```
 
-- المزاد بيختار لعيبة تقييمهم ٨٦ أو أكتر.
-- القرعة المجانية مايلة للأضعف شوية، فخلّي في كل خط لعيبة تحت ٨٠ عشان المفاجآت.
-- عشان تضيف فئة جديدة، ضيف عنصر جديد في المصفوفة وهيظهر في العجلة لوحده.
+- Players rated **86+** are put up for auction.
+- The free-player draw leans toward lower ratings, so keep a few players under 80 in each line.
+- A new category added to the array appears on the wheel automatically.
 
-التقييمات تقدير للعبة، مش أرقام رسمية.
+Ratings are the game's own estimates, not official figures.
 
-## الملفات
+## Project structure
 
 ```
-index.html      الصفحة
-css/style.css   الشكل
-js/data.js      الفئات واللعيبة
-js/app.js       العجلة والمزاد ومحاكاة الماتش
+index.html      Page shell and font loading
+css/style.css   Layout, theme and animations
+js/data.js      Categories and player pools
+js/app.js       Wheel, auction, match simulation and screens
 ```
+
+## Data and privacy
+
+There is no backend. Player data ships with the site, and the current game is stored only in the browser on the device being used. Nothing is sent anywhere.
