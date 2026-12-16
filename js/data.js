@@ -3,11 +3,14 @@
  * كل فئة فيها 4 خطوط: GK حراسة، DEF دفاع، MID وسط، FWD هجوم.
  * الصيغة: "اسم اللعيب:التقييم" ومفصولين بـ |
  * التقييم من 60 لـ 99 (تقدير للعبة، مش رقم رسمي).
+ * الشعار على العجلة: logo: 'img/leagues/epl.svg' لو فيه صورة، وإلا بيترسم mark (حروف قصيرة).
  * لازم كل خط يكون فيه نجوم (85+) للمزاد، وكمان لعيبة ضعيفة عشان مفاجآت اللعيب المجاني.
  */
 window.LIBERO_CATEGORIES = [
   {
     id: 'europe',
+    logo: 'img/leagues/europe.svg',
+    mark: 'EU',
     name: 'أوروبا',
     short: 'أوروبا',
     title: 'أحسن تشكيلة أوروبية في التاريخ',
@@ -19,6 +22,8 @@ window.LIBERO_CATEGORIES = [
   },
   {
     id: 'africa',
+    logo: 'img/leagues/africa.svg',
+    mark: 'AF',
     name: 'أفريقيا',
     short: 'أفريقيا',
     title: 'أحسن تشكيلة أفريقية في التاريخ',
@@ -30,6 +35,8 @@ window.LIBERO_CATEGORIES = [
   },
   {
     id: 'ucl',
+    logo: 'img/leagues/ucl.svg',
+    mark: 'UCL',
     name: 'دوري الأبطال',
     short: 'دوري الأبطال',
     title: 'أحسن تشكيلة في تاريخ دوري أبطال أوروبا',
@@ -41,6 +48,8 @@ window.LIBERO_CATEGORIES = [
   },
   {
     id: 'uel',
+    logo: 'img/leagues/uel.svg',
+    mark: 'UEL',
     name: 'الدوري الأوروبي',
     short: 'الدوري الأوروبي',
     title: 'أحسن تشكيلة في تاريخ الدوري الأوروبي',
@@ -52,6 +61,8 @@ window.LIBERO_CATEGORIES = [
   },
   {
     id: 'epl',
+    logo: 'img/leagues/epl.svg',
+    mark: 'PL',
     name: 'الدوري الإنجليزي',
     short: 'الإنجليزي',
     title: 'أحسن تشكيلة في تاريخ الدوري الإنجليزي',
@@ -63,6 +74,8 @@ window.LIBERO_CATEGORIES = [
   },
   {
     id: 'liga',
+    logo: 'img/leagues/liga.svg',
+    mark: 'LL',
     name: 'الدوري الإسباني',
     short: 'الإسباني',
     title: 'أحسن تشكيلة في تاريخ الدوري الإسباني',
@@ -74,6 +87,8 @@ window.LIBERO_CATEGORIES = [
   },
   {
     id: 'seriea',
+    logo: 'img/leagues/seriea.svg',
+    mark: 'A',
     name: 'الدوري الإيطالي',
     short: 'الإيطالي',
     title: 'أحسن تشكيلة في تاريخ الدوري الإيطالي',

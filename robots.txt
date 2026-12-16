@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mahmoud-hany-ezzat.github.io/Libero/sitemap.xml

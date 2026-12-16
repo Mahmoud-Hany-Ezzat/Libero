@@ -39,12 +39,14 @@ body::before {
   position: relative;
   max-width: 640px;
   margin: 0 auto;
+  overflow-x: clip; /* العجلة وهي بتلف مربعها بيطلع برّه الشاشة */
   padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
 }
 h1, h2, h3, p { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
 button:disabled { cursor: not-allowed; opacity: .3; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
 
 .screen { display: flex; flex-direction: column; gap: 18px; animation: enter .4s var(--ease-out); }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
@@ -71,19 +73,74 @@ button:disabled { cursor: not-allowed; opacity: .3; }
 
 /* ---------- الشريط العلوي ---------- */
 .topbar { display: flex; justify-content: space-between; align-items: center; }
-.topbar .mark { font-family: var(--display); font-size: 28px; color: var(--accent); line-height: 1; }
+.topbar .mark { font-family: var(--display); font-size: 28px; color: var(--accent); line-height: 1; padding: 8px 2px; }
 .topbar .reset { color: var(--muted); font-size: 14px; font-weight: 600; padding: 10px 4px; }
 @media (hover: hover) { .topbar .reset:hover { color: var(--chalk); } }
 
+/* ---------- الرئيسية: دايرة السنتر ---------- */
+body:has(.screen.home)::before { display: none; }
+.screen.home {
+  --ring: min(74vw, 50dvh, 480px);
+  min-height: calc(100dvh - 44px - env(safe-area-inset-bottom));
+  justify-content: safe center; align-items: center; gap: clamp(22px, 4.5dvh, 44px);
+  text-align: center; animation: none;
+}
+.kickoff { position: relative; width: var(--ring); aspect-ratio: 1; display: grid; place-items: center; margin-block: calc(var(--ring) * .1); }
+/* خط نص الملعب */
+.kickoff::before {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 100vw; height: 2px; transform: translate(-50%, -50%);
+  background: linear-gradient(to right, transparent, rgba(238,243,234,.09) 20%, rgba(238,243,234,.09) 80%, transparent);
+}
+.center-circle { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.center-circle circle { fill: none; stroke: rgba(238,243,234,.16); stroke-width: .5; stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 1.4s .1s var(--ease-out) backwards; }
+.center-circle .spot { fill: var(--accent); stroke: none; animation: fade .6s .9s ease-out backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+.logo.home-logo {
+  position: relative; font-size: calc(var(--ring) * .34); line-height: 1;
+  padding-bottom: calc(var(--ring) * .04);
+  text-shadow: 0 10px 40px rgba(215,255,61,.18);
+  animation: logo-in 1s .15s var(--ease-out) backwards;
+}
+@keyframes logo-in { from { opacity: 0; transform: scale(.86); filter: blur(10px); } }
+
+.orbit { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; animation: orbit 90s linear infinite; }
+.orbit li {
+  --s: calc(var(--ring) * .21);
+  position: absolute; top: 50%; left: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2);
+  transform: rotate(var(--a)) translateY(calc(var(--ring) / -2)) rotate(calc(-1 * var(--a)));
+}
+/* الدايرة البيضا على الـli؛ لو الـborder-radius على الصورة نفسها المتصفح بيقص أطراف الشعار */
+.orbit li > span {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%;
+  background: #f6f8f3; box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  animation: badge-in .55s calc(.7s + var(--d) * 70ms) var(--ease-out) backwards;
+}
+.orbit img { display: block; width: 66%; height: 66%; object-fit: contain; animation: orbit 90s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes badge-in { from { opacity: 0; scale: .4; } }
+
+.games { width: min(100%, 340px); display: flex; flex-direction: column; gap: 10px; animation: enter .6s .5s var(--ease-out) backwards; }
+.games .btn { font-family: var(--display); font-weight: 400; font-size: 30px; min-height: 66px; box-shadow: 0 10px 30px rgba(215,255,61,.16); }
+.games p { color: var(--muted); font-size: 15px; text-wrap: balance; }
+
+.version { color: var(--muted); font-size: 12px; opacity: .7; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .screen.home { --ring: min(52dvh, 260px); display: grid; grid-template-columns: auto auto; justify-content: center; align-content: safe center; column-gap: 56px; row-gap: 10px; padding-top: calc(var(--ring) * .1); }
+  .screen.home .version { display: none; }
+  .games { align-self: center; }
+}
+
 /* ---------- العجلة ---------- */
-.hero { text-align: center; padding-top: 8px; }
+.hero { text-align: center; }
 .logo { font-family: var(--display); font-weight: 400; font-size: clamp(72px, 22vw, 110px); line-height: 1; color: var(--accent); letter-spacing: 0; }
 .lede { color: var(--muted); margin-top: 6px; font-size: 17px; }
 
-.wheel-wrap { position: relative; width: min(88vw, 400px); aspect-ratio: 1; margin: 8px auto 0; }
-.wheel { width: 100%; height: 100%; will-change: transform; }
+.wheel-wrap { position: relative; width: min(88vw, 420px, 62dvh); min-width: 240px; aspect-ratio: 1; margin: 8px auto 0; }
+.wheel { width: 100%; height: 100%; border-radius: 50%; will-change: transform; }
 .wheel svg { display: block; width: 100%; height: 100%; }
-.wheel-label { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 14px; }
+.wheel-label { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 13px; }
+.emblem-mark { font-family: system-ui, sans-serif; font-weight: 900; letter-spacing: -.02em; }
+.result-emblem { width: 56px; height: 56px; margin: -46px auto 2px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.4)); }
 .pointer {
   position: absolute; top: -6px; left: 50%; z-index: 2;
   width: 0; height: 0; transform: translateX(-50%);
@@ -102,6 +159,7 @@ button:disabled { cursor: not-allowed; opacity: .3; }
 .wheel-hub:active:not(:disabled) { transform: translate(-50%, -50%) scale(.94); }
 
 .result-card {
+  margin-top: 28px;
   background: var(--surface); border-radius: var(--r);
   border-top: 4px solid var(--c, var(--accent));
   padding: 20px; display: flex; flex-direction: column; gap: 6px; text-align: center;
@@ -183,6 +241,11 @@ button:disabled { cursor: not-allowed; opacity: .3; }
 }
 .inc:active:not(:disabled) { transform: scale(.95); }
 .bidder .broke { text-align: center; color: var(--muted); font-size: 13px; }
+.bidder { box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .25s; }
+.bidder.turn { box-shadow: inset 0 0 0 2px var(--tc); }
+.turn-tag { display: inline-block; margin-inline-end: 6px; padding: 0 8px; border-radius: 999px; background: var(--tc); color: #06101a; font-size: 12px; line-height: 1.7; vertical-align: 1px; }
+.hand { min-height: 40px; border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+@media (hover: hover) { .hand:hover { color: var(--chalk); } }
 .lot-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .lot-actions .sell { grid-column: 1 / -1; min-height: 60px; font-size: 20px; }
 .hint { color: var(--muted); font-size: 14px; text-align: center; }
@@ -314,6 +377,92 @@ button:disabled { cursor: not-allowed; opacity: .3; }
 .scorers .none { color: var(--muted); }
 .motm { background: var(--surface); border-radius: var(--r); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .motm b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--accent); }
+
+/* ---------- مقاسات الشاشات ---------- */
+/* موبايل صغير (٣٢٠–٣٧٠) */
+@media (max-width: 370px) {
+  #app { padding-inline: 10px; }
+  .screen { gap: 14px; }
+  .btn { font-size: 15px; padding: 0 14px; }
+  .btn.big { font-size: 18px; }
+  .chip, .bidder { padding: 10px 8px; }
+  .chip-budget { font-size: 22px; }
+  .bid-now .amount { font-size: 50px; }
+  .inc { min-height: 48px; font-size: 21px; }
+  .lot-actions { gap: 8px; }
+  .frees.two { gap: 8px; }
+  .card-front h3 { font-size: 21px; }
+  .sb-goals { font-size: 46px; }
+  .final .side b { font-size: 68px; }
+  .feed li { grid-template-columns: 2.8em 1fr; padding: 9px 10px; }
+  .motm { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
+
+/* موبايل بالعرض: الشاشة قصيرة */
+@media (max-height: 500px) and (orientation: landscape) {
+  .screen.spin { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 24px; }
+  .screen.spin .hero, .screen.spin #spinResult { grid-column: 2; }
+  .screen.spin .wheel-wrap { grid-column: 1; grid-row: 1 / span 2; width: min(78dvh, 340px); min-width: 0; margin: 0; }
+  .result-card { margin-top: 0; }
+  .result-emblem { margin-top: 0; }
+  .lot { padding: 12px; gap: 6px; }
+  .lot-name { font-size: 30px; }
+  .bid-now .amount { font-size: 44px; }
+  .incs { grid-template-columns: repeat(3, 1fr); }
+  .callout { min-height: 96px; }
+  .callout-text { font-size: 20px; }
+  .scoreboard { position: static; }
+}
+
+/* تابلت: أزرار المزايدة جنب بعض */
+@media (min-width: 560px) {
+  .incs { grid-template-columns: repeat(3, 1fr); }
+  .inc { min-height: 60px; font-size: 28px; }
+}
+
+/* تابلت وكمبيوتر وموبايل بالعرض: المزاد على تلات عواميد */
+@media (min-width: 760px) {
+  #app { max-width: 1120px; }
+  .screen.spin, .screen.teams, .screen.match, .screen.home { max-width: 680px; margin-inline: auto; width: 100%; }
+  .screen.result { max-width: 900px; margin-inline: auto; width: 100%; }
+  .screen.auction {
+    display: grid; gap: 16px 20px; align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas:
+      "prog prog prog"
+      "c0 lot c1"
+      "b0 lot b1"
+      "b0 act b1"
+      ". hint .";
+  }
+  .screen.auction .teams-bar, .screen.auction .bidders { display: contents; }
+  .screen.auction .progress { grid-area: prog; }
+  .screen.auction .chip.t0 { grid-area: c0; }
+  .screen.auction .chip.t1 { grid-area: c1; }
+  .screen.auction .bidder.t0 { grid-area: b0; }
+  .screen.auction .bidder.t1 { grid-area: b1; }
+  .screen.auction .lot { grid-area: lot; align-self: stretch; justify-content: center; padding: 32px 24px; }
+  .screen.auction .lot-actions { grid-area: act; }
+  .screen.auction .hint { grid-area: hint; }
+  .screen.auction .incs { grid-template-columns: 1fr; }
+  .pitches { gap: 20px; }
+}
+@media (min-width: 960px) and (min-height: 600px) {
+  #app { padding: 24px 32px 40px; }
+  .screen.auction .inc { min-height: 64px; }
+  .lot-name { font-size: 52px; }
+  .bid-now .amount { font-size: 80px; }
+}
+@media (min-width: 760px) and (max-height: 500px) {
+  .screen.auction { gap: 10px 14px; }
+  .screen.auction .lot { padding: 12px; }
+  .screen.auction .inc { min-height: 44px; font-size: 20px; }
+  .screen.auction .incs { gap: 6px; }
+  .chip details { display: none; }
+  .lot-actions .sell { min-height: 50px; font-size: 17px; }
+  .lot-actions .btn { min-height: 44px; }
+  .hint { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

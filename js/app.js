@@ -19,6 +19,7 @@
   const DEFAULT_NAMES = ['الفريق الأزرق', 'الفريق الأحمر'];
   const INCS = [1, 5, 10];
   const STORE = 'libero:v1';
+  const VERSION = '0.0.1';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -46,7 +47,7 @@
   let MATCH = null;
 
   function newState(names) {
-    return { screen: 'spin', cat: null, names: names || ['', ''], teams: null, pool: null, round: 0, lot: null, bids: [], reveal: null, result: null };
+    return { screen: 'home', back: null, cat: null, names: names || ['', ''], teams: null, pool: null, round: 0, lot: null, bids: [], opener: 0, handed: false, reveal: null, result: null };
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* مفيش مساحة؟ مش مشكلة */ } }
   function load() {
@@ -54,6 +55,7 @@
       const s = JSON.parse(localStorage.getItem(STORE));
       if (!s || !s.screen) return null;
       if (s.screen === 'match') s.screen = 'lineup';
+      if (s.screen === 'spin') s.screen = 'home';
       if (s.cat && !catById(s.cat)) return null;
       return s;
     } catch (e) { return null; }
@@ -75,9 +77,21 @@
     AFTER[S.screen]?.();
   }
 
-  const topbar = () => `<div class="topbar"><span class="mark">ليبرو</span><button class="reset" data-act="reset">ابدأ من الأول</button></div>`;
+  const topbar = (end = `<button class="reset" data-act="reset">ابدأ من الأول</button>`) =>
+    `<div class="topbar"><button class="mark" data-act="home" aria-label="الصفحة الرئيسية">ليبرو</button>${end}</div>`;
 
   /* ================= العجلة ================= */
+  // شعار الفئة: صورة لو موجودة في data.js (logo)، وإلا شارة مرسومة
+  function emblem(c, size) {
+    const h = size / 2;
+    const disc = `<circle r="${h}" fill="#f6f8f3" stroke="rgba(10,18,14,.35)" stroke-width="2"/>`;
+    if (c.logo) {
+      const p = h * 0.6; // ربع القطر ضرب √٢ أقل من نص القطر، فالشعار مايخرجش برّه الدايرة
+      return `${disc}<image href="${esc(c.logo)}" x="${-p}" y="${-p}" width="${p * 2}" height="${p * 2}" preserveAspectRatio="xMidYMid meet"/>`;
+    }
+    return `${disc}<text class="emblem-mark" fill="${c.color}" font-size="${(c.mark || '').length > 2 ? h * 0.62 : h * 0.8}" text-anchor="middle" dominant-baseline="central">${esc(c.mark || c.short.slice(0, 2))}</text>`;
+  }
+
   function wheelSVG() {
     const n = CATS.length, seg = 360 / n, R = 150;
     const pt = (a, r) => { const rad = (a - 90) * Math.PI / 180; return [+(r * Math.cos(rad)).toFixed(2), +(r * Math.sin(rad)).toFixed(2)]; };
@@ -86,10 +100,12 @@
       const a0 = i * seg, a1 = a0 + seg;
       const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
       s += `<path d="M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z" fill="${c.color}" stroke="#0a120e" stroke-width="3"/>`;
-      const mid = a0 + seg / 2;
-      const [tx, ty] = pt(mid, R * 0.6);
-      const rot = mid <= 180 ? mid - 90 : mid + 90;
-      s += `<text x="${tx}" y="${ty}" transform="rotate(${rot.toFixed(2)} ${tx} ${ty})" text-anchor="middle" dominant-baseline="central" class="wheel-label">${c.short}</text>`;
+      const mid = (a0 + seg / 2).toFixed(2);
+      // الاسم قريب من الحافة والشعار تحته، والاتنين واقفين لما القطعة توصل للسهم
+      s += `<g transform="rotate(${mid})">
+        <text y="${-R * 0.84}" text-anchor="middle" dominant-baseline="central" class="wheel-label">${c.short}</text>
+        <g transform="translate(0 ${-R * 0.57})">${emblem(c, 58)}</g>
+      </g>`;
     });
     return `<svg viewBox="-160 -160 320 320" aria-hidden="true"><circle r="157" fill="#0a120e"/>${s}</svg>`;
   }
@@ -97,6 +113,7 @@
   function spinResultHTML() {
     const c = cat();
     return `<div class="result-card" style="--c:${c.color}">
+      <svg class="result-emblem" viewBox="-30 -30 60 60" aria-hidden="true">${emblem(c, 56)}</svg>
       <p class="kicker">العجلة وقفت على</p>
       <h2>${c.name}</h2>
       <p>هتبنوا <b>${c.title}</b></p>
@@ -154,6 +171,25 @@
     const cand = stars.length ? stars : [...pool].sort((a, b) => b.r - a.r).slice(0, 2);
     S.lot = cand.length ? { ...takeFrom(g, pick(cand)) } : { n: 'لعيب من الناشئين', r: 62, g };
     S.bids = [];
+    S.opener = S.round % 2; // الفريقين بيتبادلوا مين يفتح المزاد
+    S.handed = false;
+  }
+
+  // مين عليه الدور يفتح المزاد (null لو المزايدة بدأت)
+  function openTeam() {
+    if (S.bids.length) return null;
+    const o = S.opener ?? S.round % 2;
+    return S.teams[o].budget < 1 ? 1 - o : o;
+  }
+  const turnTeam = () => S.bids.length ? 1 - bidState().team : openTeam();
+
+  function handOver() {
+    const o = openTeam();
+    if (o == null || S.handed) return;
+    S.opener = 1 - o;
+    S.handed = true;
+    save();
+    render();
   }
 
   function drawFree(g) {
@@ -173,6 +209,7 @@
     const cur = bidState();
     const amount = cur.amount + inc;
     if (cur.team === team || amount > S.teams[team].budget) return;
+    if (cur.team == null && openTeam() !== team) return;
     S.bids.push({ amount, team });
     save();
     render();
@@ -229,13 +266,19 @@
 
   function bidder(i, cur) {
     const t = S.teams[i];
+    const open = openTeam();
+    const waiting = cur.team == null && open !== i;
     const btns = INCS.map(inc => {
-      const dis = cur.team === i || cur.amount + inc > t.budget;
+      const dis = waiting || cur.team === i || cur.amount + inc > t.budget;
       return `<button class="inc" data-act="bid" data-t="${i}" data-inc="${inc}" ${dis ? 'disabled' : ''} aria-label="${esc(teamName(i))} يزوّد ${inc} مليون">+${ar(inc)}</button>`;
     }).join('');
     const note = cur.amount + 1 > t.budget ? '<p class="broke">الفلوس مش مكفية</p>'
+      : waiting ? `<p class="broke">مستني ${esc(teamName(open))} يفتح</p>`
       : cur.team === i ? '<p class="broke">هو اللي فوق دلوقتي</p>' : '';
-    return `<div class="bidder t${i}"><p class="bidder-name">${esc(teamName(i))} يزوّد</p><div class="incs">${btns}</div>${note}</div>`;
+    const pass = open === i && !S.handed && S.teams[1 - i].budget >= 1
+      ? `<button class="hand" data-act="handOver">مش هيفتح؟ الدور للتاني</button>` : '';
+    const turn = turnTeam() === i && cur.amount + 1 <= t.budget;
+    return `<div class="bidder t${i}${turn ? ' turn' : ''}"><p class="bidder-name">${turn ? '<span class="turn-tag">دوره</span>' : ''}${esc(teamName(i))} ${open === i ? 'يفتح' : 'يزوّد'}</p><div class="incs">${btns}</div>${note}${pass}</div>`;
   }
 
   function freeCard(i, p, flipped) {
@@ -484,10 +527,27 @@
 
   /* ================= الشاشات ================= */
   const VIEWS = {
+    home() {
+      const n = CATS.length;
+      const orbit = CATS.map((c, i) => `<li style="--a:${(360 / n * i).toFixed(2)}deg;--d:${i}"><span><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="48" height="48" decoding="async"></span></li>`).join('');
+      return `<section class="screen home">
+        <div class="kickoff">
+          <svg class="center-circle" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" pathLength="1"/><circle class="spot" cx="50" cy="50" r="1.2"/></svg>
+          <ul class="orbit" aria-label="الدوريات اللي في العجلة">${orbit}</ul>
+          <h1 class="logo home-logo">ليبرو</h1>
+        </div>
+        <nav class="games" aria-label="الألعاب">
+          <button class="btn primary big" data-act="play" data-game="auction">المزاد</button>
+          <p>زايدوا على أساطير الكورة، كوّنوا تشكيلتكم، والعبوا الماتش.</p>
+        </nav>
+        <p class="version">v${VERSION}</p>
+      </section>`;
+    },
+
     spin() {
-      return `<section class="screen spin">
+      return `${topbar('<span></span>')}<section class="screen spin">
         <header class="hero">
-          <h1 class="logo">ليبرو</h1>
+          <h2 class="title">المزاد</h2>
           <p class="lede">لفّوا العجلة، واعرفوا هتبنوا أحسن تشكيلة في تاريخ مين.</p>
         </header>
         <div class="wheel-wrap">
@@ -513,6 +573,7 @@
             <li>هنزايد على ١١ مركز بالترتيب: حارس، ٤ مدافعين، ٣ وسط، ٣ هجوم.</li>
             <li>اللي يدفع أكتر ياخد اللعيب، والتاني ياخد <b>لعيب مجاني</b> مفاجأة من نفس المركز.</li>
             <li>المجاني ممكن يطلع أسطورة… وممكن يطلع كارثة.</li>
+            <li>الفريقين بيتبادلوا: مرة الأول يفتح المزاد، ومرة التاني. وبعدها كل واحد يزوّد في دوره.</li>
             <li>اللي ماسك الموبايل هو الحكم: بيدوس للفريق اللي بيزوّد.</li>
           </ul>
           <button class="btn primary big" type="submit">ابدأ المزاد</button>
@@ -534,7 +595,7 @@
           <h2 class="lot-name">${esc(S.lot.n)}</h2>
           <div class="bid-now${cur.team != null ? ' t' + cur.team : ''}">
             <span class="amount">${ar(cur.amount)}</span><span class="unit">مليون</span>
-            <span class="who">${cur.team == null ? 'مستنيين أول مزايدة' : 'السعر مع ' + esc(teamName(cur.team))}</span>
+            <span class="who">${cur.team == null ? `الدور على ${esc(teamName(openTeam()))} يفتح المزاد` : 'السعر مع ' + esc(teamName(cur.team))}</span>
           </div>
         </article>
         <div class="bidders">${bidder(0, cur)}${bidder(1, cur)}</div>
@@ -611,8 +672,15 @@
   };
 
   /* ================= الأحداث ================= */
+  const IN_GAME = ['teams', 'auction', 'lineup', 'match', 'result'];
   const ACTIONS = {
+    home: () => {
+      S.back = IN_GAME.includes(S.screen) ? (S.screen === 'match' ? 'lineup' : S.screen) : null;
+      go('home');
+    },
+    play: () => { const b = S.back; S.back = null; go(b || 'spin'); },
     spin: doSpin,
+    handOver,
     toTeams: () => go('teams'),
     bid: d => bid(Number(d.t), Number(d.inc)),
     undo: () => { S.bids.pop(); save(); render(); },

@@ -27,22 +27,23 @@ Each round takes about 10–15 minutes. It runs in any modern mobile browser, wi
 
 | Step | What happens |
 | --- | --- |
+| **0. Home** | The logo sits on the centre circle with the league logos circling it. Tap **المزاد** to play. More football games will be added here. |
 | **1. Spin** | A wheel picks the category: the best XI in the history of Europe, Africa, the Champions League, the Europa League, the Premier League, La Liga or Serie A. |
 | **2. Name the teams** | Each side enters a team name. |
-| **3. Auction** | 11 lots in order: goalkeeper, 4 defenders, 3 midfielders, 3 forwards. Each team starts with **100M**. The referee taps +1 / +5 / +10 for whichever team raises, then sells. |
+| **3. Auction** | 11 lots in order: goalkeeper, 4 defenders, 3 midfielders, 3 forwards. Each team starts with **100M**. The teams take turns opening: team one opens lot 1, team two opens lot 2, and so on. After the opening bid the teams raise in turn. An opener who doesn't want the player can hand the opening to the other team. |
 | **4. Free player** | The team that loses the lot gets a hidden free player from the same position. It can be a legend or a disaster. If nobody bids, both teams get a free player. |
 | **5. Kick-off** | Ratings are revealed and the match is simulated minute by minute: goals, saves, woodwork, cards, stoppage time, and a penalty shootout if it ends level. |
 | **6. Result** | Final score, goalscorers and player of the match. Play the return leg with the same squads or start again from the wheel. |
 
 ## Features
 
-- **Seven categories** with around 300 players, from all-time greats to well-known flops.
+- **Seven categories** with around 300 players, from all-time greats to well-known flops. Each slice of the wheel shows the league's real logo.
 - **Auction built for one phone**: large bid buttons per team, undo, and a "no one wants him" option.
 - **Mystery free player**: a card flip reveals each free signing, weighted so legends happen but are not guaranteed.
 - **Match engine** driven by line strength (goalkeeper, defence, midfield, attack), with red cards that weaken the team.
 - **Read-aloud commentary** in large text, with ×1 / ×2 / ×4 speed and a skip-to-result button.
 - **Progress survives a refresh**: game state is kept in the browser's `localStorage`.
-- **Mobile first**: right-to-left layout, large touch targets, and respect for reduced-motion settings.
+- **Works on any screen**: right-to-left layout and large touch targets on phones, a side-by-side layout on landscape phones, and a three-column auction on tablets and desktops. Respects reduced-motion settings.
 
 ## Run locally
 
@@ -72,6 +73,7 @@ GK: 'جانلويجي بوفون:95|مانويل نوير:93|لوريس كاري
 - Players rated **86+** are put up for auction.
 - The free-player draw leans toward lower ratings, so keep a few players under 80 in each line.
 - A new category added to the array appears on the wheel automatically.
+- Each category's `logo` (for example `'img/leagues/epl.svg'`) is shown on the wheel and the home screen. Without one, the short `mark` text (`'PL'`) is drawn in a badge instead.
 
 Ratings are the game's own estimates, not official figures.
 
@@ -87,3 +89,12 @@ js/app.js       Wheel, auction, match simulation and screens
 ## Data and privacy
 
 There is no backend. Player data ships with the site, and the current game is stored only in the browser on the device being used. Nothing is sent anywhere.
+
+## SEO and sharing
+
+`index.html` carries the title, description, canonical URL, Open Graph and Twitter card tags, and `VideoGame` structured data. `robots.txt`, `sitemap.xml` and `manifest.webmanifest` sit in the root, so the game can also be added to a phone's home screen. The favicon, app icons and the 1200×630 share image (`img/og-image.png`) are drawn from the Lalezar logo. If the site moves to a new URL, update the canonical, `og:url`, `og:image`, `robots.txt` and `sitemap.xml`.
+
+## Logos
+
+The league and confederation logos in `img/leagues/` are trademarks of their owners (UEFA, CAF, the Premier League, LaLiga and Lega Serie A). They come from Wikipedia and Wikimedia Commons and are used only to identify each category. This is an unofficial fan game with no connection to any of them.
+
