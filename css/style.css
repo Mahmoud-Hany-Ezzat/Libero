@@ -280,6 +280,21 @@ body:has(.screen.home)::before { display: none; }
   .overlay { align-items: center; }
   .sheet { border-radius: 24px; }
 }
+/* ---------- المودال ---------- */
+.modal {
+  width: min(100% - 32px, 420px); padding: 0; border: 0; border-radius: 24px;
+  background: var(--surface); color: var(--chalk);
+  box-shadow: inset 0 0 0 1px var(--line), 0 24px 60px rgba(0,0,0,.5);
+}
+.modal[open] { animation: pop .3s var(--ease-out); }
+.modal::backdrop { background: rgba(4, 8, 6, .78); backdrop-filter: blur(4px); animation: fade .2s ease-out; }
+.modal-box { padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.modal-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.2; }
+.modal-text { margin: 0; color: var(--muted); }
+.modal .row { margin-top: 6px; }
+.btn.danger { background: var(--b); color: #fff; }
+@media (hover: hover) { .btn.danger:hover:not(:disabled) { background: #ff6b76; } }
+
 .deal { text-align: center; font-size: 18px; }
 .deal b { font-weight: 700; }
 .deal .tname { color: var(--tc); }

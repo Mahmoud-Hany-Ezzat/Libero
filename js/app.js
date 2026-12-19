@@ -681,6 +681,31 @@
     }
   };
 
+  /* ================= المودال (بدل alert و confirm بتوع المتصفح) ================= */
+  // modal({ title, text, ok, cancel, danger }) بترجع Promise: true لو داس تأكيد، false لو لغى أو قفل
+  function modal({ title, text = '', ok = 'تمام', cancel = null, danger = false }) {
+    return new Promise(resolve => {
+      const d = document.createElement('dialog');
+      d.className = 'modal';
+      d.setAttribute('aria-labelledby', 'modalTitle');
+      d.innerHTML = `<form method="dialog" class="modal-box">
+        <h2 id="modalTitle" class="modal-title">${esc(title)}</h2>
+        ${text ? `<p class="modal-text">${esc(text)}</p>` : ''}
+        <div class="row">
+          ${cancel ? `<button class="btn ghost" value="cancel">${esc(cancel)}</button>` : ''}
+          <button class="btn ${danger ? 'danger' : 'primary'}" value="ok">${esc(ok)}</button>
+        </div>
+      </form>`;
+      document.body.append(d);
+      d.addEventListener('close', () => { resolve(d.returnValue === 'ok'); d.remove(); }, { once: true });
+      // الضغط برا المودال بيقفله زي "لأ"
+      d.addEventListener('click', e => { if (e.target === d) d.close('cancel'); });
+      d.showModal();
+      // في الحاجات اللي بتمسح، التركيز يبدأ على "لأ" عشان Enter بالغلط ميمسحش
+      (danger && cancel ? d.querySelector('[value="cancel"]') : d.querySelector('[value="ok"]')).focus();
+    });
+  }
+
   /* ================= الأحداث ================= */
   const IN_GAME = ['teams', 'auction', 'lineup', 'match', 'result'];
   const ACTIONS = {
@@ -716,8 +741,9 @@
     skip: () => { if (MATCH) finishMatch(); },
     rematch: () => go('match'),
     newGame: () => { S = newState(S.names); go('spin'); },
-    reset: () => {
-      if (!confirm('تبدأوا من الأول؟ اللي اتعمل هيتمسح.')) return;
+    reset: async () => {
+      const yes = await modal({ title: 'تبدأوا من الأول؟', text: 'اللي اتعمل هيتمسح.', ok: 'امسح وابدأ', cancel: 'لأ، كمّلوا', danger: true });
+      if (!yes) return;
       S = newState(S.names);
       go('spin');
     }
