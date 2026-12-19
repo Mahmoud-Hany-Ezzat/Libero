@@ -28,7 +28,7 @@ Each round takes about 10–15 minutes. It runs in any modern mobile browser, wi
 | Step | What happens |
 | --- | --- |
 | **0. Home** | The logo sits on the centre circle with the league logos circling it. Tap **المزاد** to play. More football games will be added here. |
-| **1. Spin** | A wheel picks the category: the best XI in the history of Europe, Africa, the Champions League, the Europa League, the Premier League, La Liga or Serie A. |
+| **1. Spin** | A wheel picks the category: the best XI in the history of Europe, Africa, the Champions League, the Europa League, the Premier League, La Liga, Serie A or the Egyptian Premier League. |
 | **2. Name the teams** | Each side enters a team name. |
 | **3. Auction** | 11 lots in order: goalkeeper, 4 defenders, 3 midfielders, 3 forwards. Each team starts with **100M**. The teams take turns opening: team one opens lot 1, team two opens lot 2, and so on. After the opening bid the teams raise in turn. An opener who doesn't want the player can hand the opening to the other team. |
 | **4. Free player** | The team that loses the lot gets a hidden free player from the same position. It can be a legend or a disaster. If nobody bids, both teams get a free player. |
@@ -37,7 +37,7 @@ Each round takes about 10–15 minutes. It runs in any modern mobile browser, wi
 
 ## Features
 
-- **Seven categories** with around 300 players, from all-time greats to well-known flops. Each slice of the wheel shows the league's real logo.
+- **Eight categories** with around 350 players, from all-time greats to well-known flops. Each slice of the wheel shows the league's real logo.
 - **Auction built for one phone**: large bid buttons per team, undo, and a "no one wants him" option.
 - **Mystery free player**: a card flip reveals each free signing, weighted so legends happen but are not guaranteed.
 - **Match engine** driven by line strength (goalkeeper, defence, midfield, attack), with red cards that weaken the team.
@@ -96,5 +96,5 @@ There is no backend. Player data ships with the site, and the current game is st
 
 ## Logos
 
-The league and confederation logos in `img/leagues/` are trademarks of their owners (UEFA, CAF, the Premier League, LaLiga and Lega Serie A). They come from Wikipedia and Wikimedia Commons and are used only to identify each category. This is an unofficial fan game with no connection to any of them.
+The league and confederation logos in `img/leagues/` are trademarks of their owners (UEFA, CAF, the Premier League, LaLiga, Lega Serie A and the Egyptian Football Association). They come from Wikipedia and Wikimedia Commons and are used only to identify each category. This is an unofficial fan game with no connection to any of them.
 

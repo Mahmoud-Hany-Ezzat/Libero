@@ -11,6 +11,7 @@
     })]))
   }));
   const catById = id => CATS.find(c => c.id === id);
+  const PHOTOS = window.LIBERO_PHOTOS || {};
 
   const BUDGET = 100;
   const SLOTS = ['GK', 'DEF', 'DEF', 'DEF', 'DEF', 'MID', 'MID', 'MID', 'FWD', 'FWD', 'FWD'];
@@ -19,7 +20,7 @@
   const DEFAULT_NAMES = ['الفريق الأزرق', 'الفريق الأحمر'];
   const INCS = [1, 5, 10];
   const STORE = 'libero:v1';
-  const VERSION = '0.0.1';
+  const VERSION = '0.0.2';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -233,9 +234,9 @@
   }
 
   function passLot() {
-    // اللعيب بيرجع للقرعة، وكل فريق بياخد لعيب مجاني
+    // محدش عايزه: بيخرج من المزاد خالص (مش بيرجع للقرعة)، وكل فريق بياخد لعيب مجاني
+    // والمزاد اللي بعده بيبقى على لعيب جديد
     const g = S.lot.g;
-    S.pool[g].push({ n: S.lot.n, r: S.lot.r, g });
     const f0 = drawFree(g), f1 = drawFree(g);
     S.teams[0].players.push({ ...f0, price: 0 });
     S.teams[1].players.push({ ...f1, price: 0 });
@@ -281,6 +282,14 @@
     return `<div class="bidder t${i}${turn ? ' turn' : ''}"><p class="bidder-name">${turn ? '<span class="turn-tag">دوره</span>' : ''}${esc(teamName(i))} ${open === i ? 'يفتح' : 'يزوّد'}</p><div class="incs">${btns}</div>${note}${pass}</div>`;
   }
 
+  // صورة اللعيب فوق اسمه، ولو ملوش صورة: أول حرف من اسمه
+  function lotPhoto(name) {
+    const src = PHOTOS[name] ? `img/players/${PHOTOS[name]}.png` : '';
+    const initial = `<span class="initial" aria-hidden="true">${esc([...name.trim()][0] || '؟')}</span>`;
+    const img = src ? `<img src="${esc(src)}" alt="" width="144" height="144" decoding="async" onerror="this.remove()">` : '';
+    return `<div class="lot-photo${src ? ' has-img' : ''}">${initial}${img}</div>`;
+  }
+
   function freeCard(i, p, flipped) {
     const tr = tier(p.r);
     return `<div class="free t${i}">
@@ -299,7 +308,7 @@
     const last = S.round >= SLOTS.length - 1;
     const head = R.type === 'sold'
       ? `<div class="deal"><p class="kicker">اتباع!</p><p><b class="tname t${R.winner}">${esc(teamName(R.winner))}</b> خد <b>${esc(R.lot)}</b> بـ <b>${ar(R.amount)} مليون</b></p></div>`
-      : `<div class="deal"><p class="kicker">محدش زايد</p><p><b>${esc(R.lot)}</b> رجع للقرعة، وكل فريق هياخد لعيب مجاني</p></div>`;
+      : `<div class="deal"><p class="kicker">محدش زايد</p><p><b>${esc(R.lot)}</b> خرج من المزاد، وكل فريق هياخد لعيب مجاني</p></div>`;
     const ids = Object.keys(R.frees).map(Number);
     const cards = ids.map(i => freeCard(i, R.frees[i], R.flipped)).join('');
     const btn = R.flipped
@@ -592,6 +601,7 @@
         <div class="teams-bar">${teamChip(0)}${teamChip(1)}</div>
         <article class="lot">
           <p class="kicker">المزاد ${ar(S.round + 1)} من ${ar(SLOTS.length)} · ${G_ONE[g]}${totG > 1 ? ` ${ar(nthG)} من ${ar(totG)}` : ''}</p>
+          ${lotPhoto(S.lot.n)}
           <h2 class="lot-name">${esc(S.lot.n)}</h2>
           <div class="bid-now${cur.team != null ? ' t' + cur.team : ''}">
             <span class="amount">${ar(cur.amount)}</span><span class="unit">مليون</span>
