@@ -284,7 +284,9 @@
 
   // صورة اللعيب فوق اسمه، ولو ملوش صورة: أول حرف من اسمه
   function lotPhoto(name) {
-    const src = PHOTOS[name] ? `img/players/${PHOTOS[name]}.png` : '';
+    // رقم EA يبقى ‎.png، والاسم اللي فيه امتداد (صور ويكيبيديا) يتاخد زي ما هو
+    const file = PHOTOS[name] ? String(PHOTOS[name]) : '';
+    const src = file ? `img/players/${file.includes('.') ? file : file + '.png'}` : '';
     const initial = `<span class="initial" aria-hidden="true">${esc([...name.trim()][0] || '؟')}</span>`;
     const img = src ? `<img src="${esc(src)}" alt="" width="144" height="144" decoding="async" onerror="this.remove()">` : '';
     return `<div class="lot-photo${src ? ' has-img' : ''}">${initial}${img}</div>`;

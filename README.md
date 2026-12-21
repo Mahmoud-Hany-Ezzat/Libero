@@ -98,3 +98,7 @@ There is no backend. Player data ships with the site, and the current game is st
 
 The league and confederation logos in `img/leagues/` are trademarks of their owners (UEFA, CAF, the Premier League, LaLiga, Lega Serie A and the Egyptian Football Association). They come from Wikipedia and Wikimedia Commons and are used only to identify each category. This is an unofficial fan game with no connection to any of them.
 
+
+## Player photos
+
+Most player photos in `img/players/` are EA Sports FC and FIFA headshots, named by EA player ID. They belong to Electronic Arts. Players with no EA headshot use photos from Wikimedia Commons instead; [img/players/CREDITS.md](img/players/CREDITS.md) lists each one with its author and licence. A player with no photo at all shows the first letter of their name.
