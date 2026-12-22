@@ -1,0 +1,5 @@
+# Not part of the site. When this file exists the Vercel CLI skips .gitignore,
+# so local-only files have to be listed here too.
+.claude
+photo-review.html
+/README.md
