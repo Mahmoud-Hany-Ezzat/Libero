@@ -91,6 +91,7 @@ Ratings are the game's own estimates, not official figures.
 
 ```
 index.html      Page shell and font loading
+*.html          How to play, about and privacy pages (plain HTML, no script needed)
 css/style.css   Layout, theme and animations
 js/data.js      Categories and player pools
 js/app.js       Wheel, auction, match simulation and screens

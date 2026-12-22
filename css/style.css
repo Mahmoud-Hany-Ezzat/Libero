@@ -129,8 +129,33 @@ body:has(.screen.home)::before { display: none; }
 @media (max-height: 520px) and (orientation: landscape) {
   .screen.home { --ring: min(52dvh, 260px); display: grid; grid-template-columns: auto auto; justify-content: center; align-content: safe center; column-gap: 56px; row-gap: 10px; padding-top: calc(var(--ring) * .1); }
   .screen.home .version { display: none; }
+  .screen.home .site-links { grid-column: 1 / -1; }
   .games { align-self: center; width: min(100%, 400px); }
 }
+
+/* ---------- صفحات الكلام: طريقة اللعب، عن ليبرو، الخصوصية ---------- */
+.site-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+.site-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
+.site-links a[aria-current] { color: var(--chalk); }
+@media (hover: hover) { .site-links a:hover { color: var(--chalk); text-decoration: underline; text-underline-offset: 4px; } }
+.doc-page::before { display: none; }
+.doc-page #app { max-width: 720px; }
+.screen.home .site-links { margin-block: -14px; }
+.topbar a { text-decoration: none; }
+.doc-play { min-height: 44px; font-size: 16px; padding-inline: 24px; }
+.doc { padding-block: 24px 32px; font-size: 17px; line-height: 1.8; overflow-wrap: anywhere; }
+.doc h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 11vw, 52px); line-height: 1.2; }
+.doc h2 { font-family: var(--display); font-weight: 400; font-size: clamp(27px, 7.5vw, 32px); line-height: 1.3; margin-top: 44px; scroll-margin-top: 16px; }
+.doc h3 { font-size: 18px; line-height: 1.5; margin-top: 26px; }
+.doc p, .doc ul, .doc ol { margin: 10px 0 0; }
+.doc .lede { font-size: 18px; }
+.doc ul, .doc ol { padding-inline-start: 22px; }
+.doc li { margin-top: 8px; }
+.doc li::marker { color: var(--accent); }
+.doc a { color: var(--accent); text-underline-offset: 4px; }
+.doc .doc-toc { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.doc .doc-toc a { display: inline-flex; align-items: center; min-height: 44px; }
+.doc .doc-toc li { margin: 0; }
 
 /* ---------- العجلة ---------- */
 .hero { text-align: center; }
@@ -574,7 +599,7 @@ body:has(.screen.home)::before { display: none; }
 }
 @media (min-width: 960px) and (min-height: 600px) {
   #app { padding: 24px 32px 40px; }
-  .screen.home { min-height: calc(100dvh - 64px); }
+  .screen.home { min-height: calc(100dvh - 64px); --ring: min(74vw, 45dvh, 480px); }
   .screen.auction .inc { min-height: 64px; }
   .lot-name { font-size: 52px; }
   .lot-photo { width: 168px; height: 168px; }

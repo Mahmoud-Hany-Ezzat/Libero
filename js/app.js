@@ -624,6 +624,7 @@
             <p>قولوا لعيب ينفع للصف وللعمود، واللي يجمع ٣ في خط يكسب.</p>
           </div>
         </nav>
+        <nav class="site-links" aria-label="صفحات الموقع"><a href="how-to-play.html">طريقة اللعب</a><a href="about.html">عن ليبرو</a><a href="privacy.html">الخصوصية</a></nav>
         <p class="version">v${VERSION}</p>
       </section>`;
     },
