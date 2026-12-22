@@ -102,7 +102,9 @@ js/xo-data.js   مين ينفع؟ player data, loaded only when that game opens
 
 ## Data and privacy
 
-There is no backend. Player data ships with the site, and the current game is stored only in the browser on the device being used. Nothing is sent anywhere.
+There is no backend. Player data ships with the site, and the current game is stored only in the browser on the device being used. Team names and game results are never sent anywhere.
+
+On Vercel, the site uses [Vercel Web Analytics](https://vercel.com/docs/analytics) to count visits, with details such as page, referrer, country and device type. Its script exists only on Vercel, so on GitHub Pages or a local server it returns a harmless 404 and nothing is counted.
 
 ## SEO and sharing
 
