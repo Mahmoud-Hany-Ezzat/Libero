@@ -27,13 +27,23 @@ Each round takes about 10–15 minutes. It runs in any modern mobile browser, wi
 
 | Step | What happens |
 | --- | --- |
-| **0. Home** | The logo sits on the centre circle with the league logos circling it. Tap **المزاد** to play. More football games will be added here. |
-| **1. Spin** | A wheel picks the category: the best XI in the history of Europe, Africa, the Champions League, the Europa League, the Premier League, La Liga, Serie A or the Egyptian Premier League. |
+| **0. Home** | The logo sits on the centre circle with the league logos circling it. Tap **المزاد** to play. Tap **مين ينفع؟** for the grid game below. |
+| **1. Spin or choose** | A wheel picks the category, or the group chooses one from the list: the best XI in the history of Europe, Africa, the Champions League, the Europa League, the Premier League, La Liga, Serie A or the Egyptian Premier League. |
 | **2. Name the teams** | Each side enters a team name. |
 | **3. Auction** | 11 lots in order: goalkeeper, 4 defenders, 3 midfielders, 3 forwards. Each team starts with **100M**. The teams take turns opening: team one opens lot 1, team two opens lot 2, and so on. After the opening bid the teams raise in turn. An opener who doesn't want the player can hand the opening to the other team. |
 | **4. Free player** | The team that loses the lot gets a hidden free player from the same position. It can be a legend or a disaster. If nobody bids, both teams get a free player. |
 | **5. Kick-off** | Ratings are revealed and the match is simulated minute by minute: goals, saves, woodwork, cards, stoppage time, and a penalty shootout if it ends level. |
 | **6. Result** | Final score, goalscorers and player of the match. Play the return leg with the same squads or start again from the wheel. |
+
+### مين ينفع؟ (Who fits?)
+
+Football tic-tac-toe on a 3×3 board. Every row and column carries a condition: a club, a national team or a trophy. On your turn, pick a square and name a player who fits both its row and its column. A correct answer takes the square; a wrong one passes the turn. Three in a line wins the board.
+
+- **Two player pools**: world football, or Egyptian clubs only.
+- **Turn timer**: off, 30 or 60 seconds.
+- **Search in Arabic or English**, forgiving about spelling.
+- **The referee has the last word** and can accept an answer the data does not have.
+- After the board ends, tap any square to see who would have fitted.
 
 ## Features
 
@@ -84,6 +94,8 @@ index.html      Page shell and font loading
 css/style.css   Layout, theme and animations
 js/data.js      Categories and player pools
 js/app.js       Wheel, auction, match simulation and screens
+js/xo.js        مين ينفع؟: conditions, board generator, search and screens
+js/xo-data.js   مين ينفع؟ player data, loaded only when that game opens
 ```
 
 ## Data and privacy
@@ -94,6 +106,12 @@ There is no backend. Player data ships with the site, and the current game is st
 
 `index.html` carries the title, description, canonical URL, Open Graph and Twitter card tags, and `VideoGame` structured data. `robots.txt`, `sitemap.xml` and `manifest.webmanifest` sit in the root, so the game can also be added to a phone's home screen. The favicon, app icons and the 1200×630 share image (`img/og-image.png`) are drawn from the Lalezar logo. If the site moves to a new URL, update the canonical, `og:url`, `og:image`, `robots.txt` and `sitemap.xml`.
 
+## مين ينفع؟ player data
+
+`js/xo-data.js` holds about 4,400 players with their clubs and national teams from [Wikidata](https://www.wikidata.org) (CC0), and trophy winners from Wikipedia's category lists, collected in December 2026. It can have gaps. To correct a player, edit the condition codes on their line; the `keys` and `alphabet` fields at the top of the file explain them.
+
+When you change a script or the stylesheet, raise the `?v=` number in `index.html` (and in `js/xo.js` for the data file) so browsers fetch the new version.
+
 ## Logos
 
 The league and confederation logos in `img/leagues/` are trademarks of their owners (UEFA, CAF, the Premier League, LaLiga, Lega Serie A and the Egyptian Football Association). They come from Wikipedia and Wikimedia Commons and are used only to identify each category. This is an unofficial fan game with no connection to any of them.
@@ -101,4 +119,4 @@ The league and confederation logos in `img/leagues/` are trademarks of their own
 
 ## Player photos
 
-Most player photos in `img/players/` are EA Sports FC and FIFA headshots, named by EA player ID. They belong to Electronic Arts. Players with no EA headshot use photos from Wikimedia Commons instead; [img/players/CREDITS.md](img/players/CREDITS.md) lists each one with its author and licence. A player with no photo at all shows the first letter of their name.
+Most player photos in `img/players/` are EA Sports FC and FIFA headshots, named by EA player ID. They belong to Electronic Arts. Players with no EA headshot use photos from Wikimedia Commons instead; [img/players/CREDITS.md](img/players/CREDITS.md) lists each one with its author and licence. Others, mostly Egyptian league players, were picked by hand from news sites; the same file lists their sources. A player with no photo at all shows the first letter of their name.

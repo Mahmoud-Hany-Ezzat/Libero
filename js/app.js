@@ -20,7 +20,7 @@
   const DEFAULT_NAMES = ['الفريق الأزرق', 'الفريق الأحمر'];
   const INCS = [1, 5, 10];
   const STORE = 'libero:v1';
-  const VERSION = '0.0.2';
+  const VERSION = '0.0.3';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -47,8 +47,8 @@
   let speed = 1;
   let MATCH = null;
 
-  function newState(names) {
-    return { screen: 'home', back: null, cat: null, names: names || ['', ''], teams: null, pool: null, round: 0, lot: null, bids: [], opener: 0, handed: false, reveal: null, result: null };
+  function newState(names, xo = null) {
+    return { screen: 'home', back: null, cat: null, names: names || ['', ''], teams: null, pool: null, round: 0, lot: null, bids: [], opener: 0, handed: false, reveal: null, result: null, xo };
   }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* مفيش مساحة؟ مش مشكلة */ } }
   function load() {
@@ -115,11 +115,34 @@
     const c = cat();
     return `<div class="result-card" style="--c:${c.color}">
       <svg class="result-emblem" viewBox="-30 -30 60 60" aria-hidden="true">${emblem(c, 56)}</svg>
-      <p class="kicker">العجلة وقفت على</p>
+      <p class="kicker">${S.picking ? 'اخترتوا' : 'العجلة وقفت على'}</p>
       <h2>${c.name}</h2>
       <p>هتبنوا <b>${c.title}</b></p>
-      <div class="row"><button class="btn ghost" data-act="spin">لِف تاني</button><button class="btn primary" data-act="toTeams">يلا بينا</button></div>
+      <div class="row">${S.picking ? '' : '<button class="btn ghost" data-act="spin">لِف تاني</button>'}<button class="btn primary" data-act="toTeams">يلا بينا</button></div>
     </div>`;
+  }
+
+  // اختيار الدوري باليد بدل العجلة
+  function pickerHTML() {
+    return `<ul class="cat-picker" aria-label="اختاروا الدوري">${CATS.map(c =>
+      `<li><button data-act="pickCat" data-id="${c.id}" aria-pressed="${S.cat === c.id}" style="--c:${c.color}">
+        <span class="cat-logo"><img src="${esc(c.logo)}" alt="" width="40" height="40" decoding="async"></span>${esc(c.name)}</button></li>`).join('')}</ul>`;
+  }
+  function pickCat(id) {
+    if (!catById(id)) return;
+    S.cat = id;
+    save();
+    app.querySelectorAll('[data-act="pickCat"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    const box = $('#spinResult');
+    box.innerHTML = spinResultHTML();
+    box.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
+  function setPicking(on) {
+    if (spinning || !!S.picking === on) return;
+    S.picking = on;
+    S.cat = null;
+    save();
+    render();
   }
 
   function doSpin() {
@@ -282,11 +305,15 @@
     return `<div class="bidder t${i}${turn ? ' turn' : ''}"><p class="bidder-name">${turn ? '<span class="turn-tag">دوره</span>' : ''}${esc(teamName(i))} ${open === i ? 'يفتح' : 'يزوّد'}</p><div class="incs">${btns}</div>${note}${pass}</div>`;
   }
 
+  // رقم EA يبقى ‎.png، والاسم اللي فيه امتداد (صور ويكيبيديا) يتاخد زي ما هو
+  function photoSrc(name) {
+    const file = PHOTOS[name] ? String(PHOTOS[name]) : '';
+    return file ? `img/players/${file.includes('.') ? file : file + '.png'}` : '';
+  }
+
   // صورة اللعيب فوق اسمه، ولو ملوش صورة: أول حرف من اسمه
   function lotPhoto(name) {
-    // رقم EA يبقى ‎.png، والاسم اللي فيه امتداد (صور ويكيبيديا) يتاخد زي ما هو
-    const file = PHOTOS[name] ? String(PHOTOS[name]) : '';
-    const src = file ? `img/players/${file.includes('.') ? file : file + '.png'}` : '';
+    const src = photoSrc(name);
     const initial = `<span class="initial" aria-hidden="true">${esc([...name.trim()][0] || '؟')}</span>`;
     const img = src ? `<img src="${esc(src)}" alt="" width="144" height="144" decoding="async" onerror="this.remove()">` : '';
     return `<div class="lot-photo${src ? ' has-img' : ''}">${initial}${img}</div>`;
@@ -548,8 +575,14 @@
           <h1 class="logo home-logo">ليبرو</h1>
         </div>
         <nav class="games" aria-label="الألعاب">
-          <button class="btn primary big" data-act="play" data-game="auction">المزاد</button>
-          <p>زايدوا على أساطير الكورة، كوّنوا تشكيلتكم، والعبوا الماتش.</p>
+          <div class="game">
+            <button class="btn primary big" data-act="play" data-game="auction">المزاد</button>
+            <p>زايدوا على أساطير الكورة، كوّنوا تشكيلتكم، والعبوا الماتش.</p>
+          </div>
+          <div class="game">
+            <button class="btn primary big" data-act="xoPlay" data-game="xo">مين ينفع؟</button>
+            <p>قولوا لعيب ينفع للصف وللعمود، واللي يجمع ٣ في خط يكسب.</p>
+          </div>
         </nav>
         <p class="version">v${VERSION}</p>
       </section>`;
@@ -559,13 +592,17 @@
       return `${topbar('<span></span>')}<section class="screen spin">
         <header class="hero">
           <h2 class="title">المزاد</h2>
-          <p class="lede">لفّوا العجلة، واعرفوا هتبنوا أحسن تشكيلة في تاريخ مين.</p>
+          <p class="lede">هتبنوا أحسن تشكيلة في تاريخ مين؟</p>
+          <div class="speed pick-mode" role="group" aria-label="طريقة اختيار الدوري">
+            <button data-act="pickMode" data-v="" aria-pressed="${!S.picking}">لفّوا العجلة</button>
+            <button data-act="pickMode" data-v="1" aria-pressed="${!!S.picking}">اختاروا بنفسكم</button>
+          </div>
         </header>
-        <div class="wheel-wrap">
+        ${S.picking ? pickerHTML() : `<div class="wheel-wrap">
           <div class="pointer" aria-hidden="true"></div>
           <div class="wheel" id="wheel">${wheelSVG()}</div>
           <button class="wheel-hub" data-act="spin" aria-label="لف العجلة">لِف</button>
-        </div>
+        </div>`}
         <div id="spinResult" aria-live="polite">${S.cat ? spinResultHTML() : ''}</div>
       </section>`;
     },
@@ -674,6 +711,7 @@
   const AFTER = {
     spin() {
       const w = $('#wheel');
+      if (!w) return; // وضع الاختيار باليد مفيهوش عجلة
       w.style.transition = 'none';
       w.style.transform = `rotate(${wheelRot}deg)`;
     },
@@ -712,11 +750,14 @@
   const IN_GAME = ['teams', 'auction', 'lineup', 'match', 'result'];
   const ACTIONS = {
     home: () => {
-      S.back = IN_GAME.includes(S.screen) ? (S.screen === 'match' ? 'lineup' : S.screen) : null;
+      // لعبة مين ينفع؟ بتحفظ حالتها لوحدها في S.xo، فمتمسحش مكان المزاد
+      if (!S.screen.startsWith('xo')) S.back = IN_GAME.includes(S.screen) ? (S.screen === 'match' ? 'lineup' : S.screen) : null;
       go('home');
     },
     play: () => { const b = S.back; S.back = null; go(b || 'spin'); },
     spin: doSpin,
+    pickMode: d => setPicking(!!d.v),
+    pickCat: d => pickCat(d.id),
     handOver,
     toTeams: () => go('teams'),
     bid: d => bid(Number(d.t), Number(d.inc)),
@@ -742,11 +783,11 @@
     },
     skip: () => { if (MATCH) finishMatch(); },
     rematch: () => go('match'),
-    newGame: () => { S = newState(S.names); go('spin'); },
+    newGame: () => { S = newState(S.names, S.xo); go('spin'); },
     reset: async () => {
       const yes = await modal({ title: 'تبدأوا من الأول؟', text: 'اللي اتعمل هيتمسح.', ok: 'امسح وابدأ', cancel: 'لأ، كمّلوا', danger: true });
       if (!yes) return;
-      S = newState(S.names);
+      S = newState(S.names, S.xo);
       go('spin');
     }
   };
@@ -757,14 +798,26 @@
     ACTIONS[b.dataset.act]?.(b.dataset, b);
   });
 
+  const SUBMITS = {
+    teamsForm: f => {
+      S.names = [String(f.get('t0') || '').trim(), String(f.get('t1') || '').trim()];
+      startAuction();
+      go('auction');
+    }
+  };
   app.addEventListener('submit', e => {
-    if (e.target.id !== 'teamsForm') return;
+    const fn = SUBMITS[e.target.id];
+    if (!fn) return;
     e.preventDefault();
-    const f = new FormData(e.target);
-    S.names = [String(f.get('t0') || '').trim(), String(f.get('t1') || '').trim()];
-    startAuction();
-    go('auction');
+    fn(new FormData(e.target));
   });
+
+  // الألعاب التانية (زي js/xo.js) بتضيف شاشاتها وأحداثها هنا
+  (window.LIBERO_GAMES || []).forEach(add => add({
+    $, esc, ar, S: () => S, save, go, render, modal, topbar, teamName, photoSrc,
+    defaultNames: DEFAULT_NAMES, VIEWS, AFTER, ACTIONS, SUBMITS
+  }));
+  if (!VIEWS[S.screen]) S.screen = 'home';
 
   render();
 })();

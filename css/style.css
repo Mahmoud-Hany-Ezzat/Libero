@@ -119,15 +119,17 @@ body:has(.screen.home)::before { display: none; }
 @keyframes orbit { to { transform: rotate(360deg); } }
 @keyframes badge-in { from { opacity: 0; scale: .4; } }
 
-.games { width: min(100%, 340px); display: flex; flex-direction: column; gap: 10px; animation: enter .6s .5s var(--ease-out) backwards; }
-.games .btn { font-family: var(--display); font-weight: 400; font-size: 30px; min-height: 66px; box-shadow: 0 10px 30px rgba(215,255,61,.16); }
-.games p { color: var(--muted); font-size: 15px; text-wrap: balance; }
+/* الألعاب جنب بعض، ولو زادت بتنزل صف جديد لوحدها */
+.games { width: min(100%, 560px); display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 18px clamp(10px, 3vw, 20px); animation: enter .6s .5s var(--ease-out) backwards; }
+.game { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.games .btn { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 7vw, 30px); min-height: 66px; padding-inline: 8px; white-space: nowrap; box-shadow: 0 10px 30px rgba(215,255,61,.16); }
+.games p { color: var(--muted); font-size: clamp(13px, 3.7vw, 15px); line-height: 1.55; text-wrap: balance; }
 
 .version { color: var(--muted); font-size: 12px; opacity: .7; }
 @media (max-height: 520px) and (orientation: landscape) {
   .screen.home { --ring: min(52dvh, 260px); display: grid; grid-template-columns: auto auto; justify-content: center; align-content: safe center; column-gap: 56px; row-gap: 10px; padding-top: calc(var(--ring) * .1); }
   .screen.home .version { display: none; }
-  .games { align-self: center; }
+  .games { align-self: center; width: min(100%, 400px); }
 }
 
 /* ---------- العجلة ---------- */
@@ -168,6 +170,24 @@ body:has(.screen.home)::before { display: none; }
 .result-card h2 { font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1.2; color: var(--c); filter: brightness(1.35); }
 .result-card .row { margin-top: 12px; }
 @keyframes pop { from { opacity: 0; transform: scale(.92); } }
+
+/* اختيار الدوري باليد */
+.pick-mode { margin-top: 14px; }
+.speed.pick-mode button { flex: 1; font-size: 15px; transition: background-color .2s, color .2s; }
+.speed.pick-mode button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.cat-picker { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cat-picker button {
+  width: 100%; min-height: 68px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; text-align: start;
+  border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 700; font-size: 15px; line-height: 1.3; transition: transform .16s var(--ease-out), background-color .2s;
+}
+.cat-picker button:active { transform: scale(.97); }
+@media (hover: hover) { .cat-picker button:hover { background: var(--surface-2); } }
+.cat-picker button[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 32%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); }
+.cat-logo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #f6f8f3; }
+.cat-logo img { width: 66%; height: 66%; object-fit: contain; }
+.cat-picker + #spinResult .result-card { margin-top: 0; padding-top: 18px; }
+.cat-picker + #spinResult .result-emblem { margin-top: 0; }
 
 /* ---------- الفرق ---------- */
 .cat-badge {
@@ -403,6 +423,82 @@ body:has(.screen.home)::before { display: none; }
 .motm { background: var(--surface); border-radius: var(--r); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .motm b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--accent); }
 
+/* ---------- X & O ---------- */
+.xo-choice { margin: 0; padding: 0; border: 0; min-width: 0; }
+.xo-choice legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 15px; }
+.xo-choice > div { display: flex; gap: 4px; padding: 4px; background: var(--surface); border-radius: 999px; }
+.xo-choice label { position: relative; flex: 1; cursor: pointer; }
+.xo-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.xo-choice span { display: grid; place-items: center; min-height: 46px; border-radius: 999px; font-weight: 700; color: var(--muted); transition: background-color .2s, color .2s; }
+.xo-choice input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.xo-choice input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.xo-mark { fill: none; stroke: var(--tc); stroke-width: 6; stroke-linecap: round; }
+.xo-score { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.xo-side {
+  display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 12px;
+  background: var(--surface); border-radius: 14px; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .25s;
+}
+.xo-side.turn { box-shadow: inset 0 0 0 2px var(--tc); }
+.xo-side .xo-mark { width: 26px; height: 26px; flex: none; }
+.xo-team { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xo-side b { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.2; }
+.xo-state { text-align: center; }
+.xo-status { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 40px; font-size: 18px; }
+.xo-status b { color: var(--tc); }
+.xo-status .clock { min-width: 58px; }
+.xo-status .clock.low { background: var(--b); color: #fff; }
+
+.xo-board { display: grid; gap: 6px; }
+.xo-row { display: grid; grid-template-columns: minmax(0, .82fr) repeat(3, minmax(0, 1fr)); gap: 6px; }
+.xo-term { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 0; min-width: 0; text-align: center; line-height: 1.25; }
+.xo-term small { color: var(--muted); font-size: 11px; font-weight: 600; }
+.xo-term b { font-size: clamp(12px, 3.5vw, 16px); overflow-wrap: anywhere; }
+.xo-badge { display: block; width: 28px; height: 28px; border-radius: 50%; margin-bottom: 3px; box-shadow: 0 0 0 2px var(--line); flex: none; }
+.xo-cell {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; overflow: hidden; border-radius: 14px;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: transform .16s var(--ease-out), background-color .2s;
+}
+.xo-cell:disabled { opacity: 1; cursor: default; }
+.xo-cell:active:not(:disabled) { transform: scale(.96); }
+@media (hover: hover) { .xo-cell:hover:not(:disabled) { background: var(--surface-2); } }
+.xo-cell.taken { background: color-mix(in srgb, var(--tc) 20%, var(--surface)); box-shadow: inset 0 0 0 2px var(--tc); }
+.xo-cell img { position: absolute; inset: 4% 12% 24%; width: 76%; height: 72%; object-fit: contain; object-position: 50% 100%; border-radius: 10px; }
+.xo-cell .xo-mark { position: absolute; inset: 8% 20% 32%; width: 60%; height: 60%; }
+.xo-cell img + .xo-mark { inset: 6px 6px auto auto; width: 28%; height: 28%; stroke-width: 8; filter: drop-shadow(0 1px 3px rgba(0,0,0,.7)); }
+.xo-name {
+  position: absolute; inset: auto 2px 2px; padding: 2px 4px; border-radius: 0 0 12px 12px;
+  background: rgba(6, 12, 9, .82); font-size: clamp(10px, 2.9vw, 14px); font-weight: 700; line-height: 1.35;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.xo-cell.win { background: color-mix(in srgb, var(--accent) 24%, var(--surface)); box-shadow: inset 0 0 0 3px var(--accent); }
+.xo-cell.fresh .xo-mark { stroke-dasharray: 90; animation: xo-draw .5s var(--ease-out); }
+@keyframes xo-draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+
+.xo-picker { margin-top: max(16px, 6dvh); max-height: 88dvh; overflow: auto; }
+.xo-pair { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 16px; line-height: 1.3; }
+.xo-pair span { display: flex; flex-direction: column; align-items: center; }
+.xo-pair .xo-badge { width: 40px; height: 40px; }
+.xo-pair small { color: var(--muted); font-size: 12px; font-weight: 600; }
+.xo-search { width: 100%; min-height: 54px; padding: 10px 16px; font: inherit; font-size: 19px; font-weight: 700; color: var(--chalk); background: var(--bg); border: 2px solid var(--tc); border-radius: 14px; caret-color: var(--tc); }
+.xo-search::placeholder { color: var(--muted); opacity: 1; font-weight: 400; }
+.xo-note { color: var(--muted); font-size: 14px; }
+.xo-results, .xo-answers { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.xo-results button { width: 100%; min-height: 48px; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 12px; background: var(--surface-2); text-align: start; }
+.xo-results button span { color: var(--muted); font-size: 13px; text-align: left; }
+.xo-results .ref { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 14px; }
+@media (hover: hover) { .xo-results button:hover { background: #20332a; } }
+.xo-answers { grid-template-columns: 1fr 1fr; }
+.xo-answers li { padding: 8px; border-radius: 10px; background: var(--surface-2); font-size: 15px; }
+.screen.xo .btn { padding-inline: 12px; }
+@media (min-width: 760px) {
+  .screen.xo { max-width: min(680px, 88dvh); margin-inline: auto; width: 100%; }
+  .xo-badge { width: 44px; height: 44px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .screen.xo { max-width: 460px; margin-inline: auto; width: 100%; }
+}
+
 /* ---------- مقاسات الشاشات ---------- */
 /* موبايل صغير (٣٢٠–٣٧٠) */
 @media (max-width: 370px) {
@@ -427,6 +523,8 @@ body:has(.screen.home)::before { display: none; }
 @media (max-height: 500px) and (orientation: landscape) {
   .screen.spin { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 24px; }
   .screen.spin .hero, .screen.spin #spinResult { grid-column: 2; }
+  .screen.spin .cat-picker { grid-column: 1; grid-row: 1 / span 2; }
+  .screen.spin .cat-picker button { min-height: 54px; padding: 6px 10px; }
   .screen.spin .wheel-wrap { grid-column: 1; grid-row: 1 / span 2; width: min(78dvh, 340px); min-width: 0; margin: 0; }
   .result-card { margin-top: 0; }
   .result-emblem { margin-top: 0; }
@@ -476,6 +574,7 @@ body:has(.screen.home)::before { display: none; }
 }
 @media (min-width: 960px) and (min-height: 600px) {
   #app { padding: 24px 32px 40px; }
+  .screen.home { min-height: calc(100dvh - 64px); }
   .screen.auction .inc { min-height: 64px; }
   .lot-name { font-size: 52px; }
   .lot-photo { width: 168px; height: 168px; }
