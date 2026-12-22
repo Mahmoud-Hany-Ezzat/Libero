@@ -20,7 +20,7 @@
   const DEFAULT_NAMES = ['الفريق الأزرق', 'الفريق الأحمر'];
   const INCS = [1, 5, 10];
   const STORE = 'libero:v1';
-  const VERSION = '0.0.3';
+  const VERSION = '0.0.4';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -28,7 +28,6 @@
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const fmt = (tpl, o) => tpl.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
   const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const avg = a => a.length ? a.reduce((s, p) => s + p.r, 0) / a.length : 60;
 
@@ -362,26 +361,10 @@
   }
 
   /* ================= المحاكاة ================= */
-  const C = {
-    kickoff: ['الحكم بيصفّر وبدأنا! {a} ضد {b}، والقعدة كلها مستنية.', 'صفارة البداية! يلا يا رجالة، {a} و{b} نزلوا الملعب.', 'بسم الله، الكورة اتلعبت! {a} قصاد {b}.'],
-    goal: ['جووووووون! {p} بيحطها في الشبكة! {sc}', 'يا سلاااام! {p} بيسجل هدف ولا في الأحلام! {sc}', 'الكورة جوّه! {p} مبيرحمش! {sc}', 'هدددف! {p} خلّى {gk} يتفرج! {sc}', 'إيه اللي بيحصل ده؟! {p} بيولّعها! {sc}'],
-    goalAssist: ['{a} بيعمل و{p} بيحط! جوووووون! {sc}', 'باصة على الطاير من {a}… و{p} يكمّلها في الشبكة! {sc}', 'عرضية من {a} وراسية من {p}… جوووون! {sc}'],
-    save: ['{p} يشوط قوية… و{gk} يطير ويطلعها! إيه الحارس ده!', 'تسديدة من {p}، والحارس {gk} في المكان الصح.', '{gk} بيقول لأ! أنقذ هدف محقق من {p}.', '{p} لوحده قدام {gk}… والحارس كسب الموقف!'],
-    miss: ['{p} يشوط… فوق العارضة بكتير! يا خسارة.', '{p} لوحده قدام المرمى ويضيّعها! مش معقول!', 'فرصة لـ{t}… و{p} يبعتها جنب القائم.', '{p} حاول يعملها حلوة والكورة راحت للجمهور.'],
-    post: ['القائم!!! {p} كان هيقلب الدنيا!', 'العارضة بتقول لأ! كورة {p} خبطت ورجعت!'],
-    block: ['{d} يرمي نفسه ويقطع تسديدة {p}! دفاع رجالة.', 'تسديدة من {p}… و{d} يصدّها بجسمه!'],
-    yellow: ['كارت أصفر لـ{p} بعد تدخل عنيف.', 'الحكم بيطلّع الأصفر لـ{p}، وهو لسه بيعترض!', '{p} خد إنذار… يهدى شوية.'],
-    red2: ['إنذار تاني لـ{p}… يعني أحمر! {t} هيكمّل بعشرة.'],
-    red: ['كارت أحمر مباشر! {p} برّه الملعب، و{t} في ورطة!'],
-    filler: ['{t} مسيطر على الكورة وبيدوّر على ثغرة.', '{p} بيوزّع اللعب في نص الملعب بهدوء.', 'الجمهور مولّع والماتش سخن!', 'باصة طويلة من {p}… أوت.', 'ضغط عالي من {t}، و{o} مش عارف يطلع بالكورة.', '{p} بيحاول يراوغ… والكورة اتقطعت.', 'كورنر لـ{t}… والدفاع بيشيلها.'],
-    halftime: ['صفارة نهاية الشوط الأول. {sc}', 'بين الشوطين: {sc}. حد يطلب شاي!'],
-    fulltime: ['صفارة النهاية! {sc}'],
-    drama: ['الدقايق الأخيرة والقلوب في الحناجر!', 'الماتش لسه مخلصش… أي حاجة ممكن تحصل!'],
-    pensStart: ['تعادل! هنروح لضربات الترجيح. الأعصاب يا جماعة!'],
-    penGoal: ['{p} يسدد… جوووون! برّد قلبه.', '{p} يحطها في الزاوية، و{gk} راح الناحية التانية.', '{p} مبيرحمش! ترجيحة ناجحة.'],
-    penMiss: ['{gk} يصدّها!!! {p} ضيّع!', '{p} يشوطها فوق العارضة! يا نهار!', 'القائم! ترجيحة {p} ضاعت!'],
-    pensEnd: ['خلصت! {w} كسب بضربات الترجيح!']
-  };
+  // الجمل نفسها في js/commentary.js
+  const { say, remember } = window.LIBERO_COMMENTARY;
+  const KINDS = ['Corner', 'Free', 'Long', 'Solo', 'Counter'];
+  const minutesAr = n => n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتين' : ar(n) + ' دقايق';
 
   function simulate() {
     const T = S.teams;
@@ -407,9 +390,41 @@
     };
     const GW = { GK: 0, DEF: 0.7, MID: 2.4, FWD: 6 };
     const shooterOf = i => weighted(active(i, ['DEF', 'MID', 'FWD']), p => GW[p.g] * Math.pow(p.r / 80, 3)) || { n: 'لعيب', r: 70 };
-    const mk = (type, team, tpl, o) => ({ type, team, text: fmt(pick(tpl), o), score: [...score] });
+    const mk = (type, team, key, o) => ({ type, team, text: say(key, o), score: [...score] });
+    const worst = [0, 0]; // أكبر فرق اتأخر بيه كل فريق، عشان نعرف الريمونتادا
 
-    frames.push({ label: ar(0), events: [mk('ko', null, C.kickoff, { a: N(0), b: N(1) })] });
+    // الجون بيتحكي حسب الموقف: هاتريك، تعادل، وقت قاتل، لعيب ببلاش…
+    function goalKey(a, sh, m, h, kind, assist) {
+      const diff = score[a] - score[1 - a];
+      const mine = goals.filter(g => g.team === a && g.n === sh.n && !g.og).length;
+      if (mine === 3) return 'goalHat';
+      if (h === 1 && m >= 86 && diff === 1) return 'goalLateWinner';
+      if (diff === 0 && worst[a] >= 2) return 'goalComeback';
+      if (h === 1 && m >= 86 && diff === 0) return 'goalLateLevel';
+      if (h === 0 && m <= 5 && score[a] + score[1 - a] === 1) return 'goalEarly';
+      const state = diff === 0 ? 'goalEqualizer' : diff < 0 ? 'goalPullBack'
+        : diff === 1 ? (score[1 - a] ? 'goalLead' : 'goalOpener')
+        : diff === 2 ? 'goalSecond' : 'goalRout';
+      const story = [state];
+      if (mine === 2) story.push('goalBrace', 'goalBrace');
+      if (sh.r < 75) story.push('goalFlop', 'goalFlop');
+      if (sh.price === 0) story.push('goalFree0');
+      if (sh.price >= 25) story.push('goalPricey');
+      const how = kind ? 'goal' + kind : assist && Math.random() < 0.5 ? 'goalAssist' : 'goal';
+      return Math.random() < 0.5 ? pick(story) : how;
+    }
+
+    // وقت هادي: لعب عادي، قفشات، جمهور، أو كلام على حالة الماتش
+    function quietKey(t, m) {
+      const diff = score[t] - score[1 - t];
+      const keys = ['play', 'play', 'play', 'fun', 'fun', 'crowd'];
+      if (diff > 0 && m >= 60) keys.push('leading');
+      if (diff < 0 && m >= 60) keys.push('trailing');
+      if (off[t].size) keys.push('shorthanded', 'shorthanded');
+      return pick(keys);
+    }
+
+    frames.push({ label: ar(0), events: [mk('ko', null, 'kickoff', { a: N(0), b: N(1) })] });
     let quiet = 0;
 
     [[1, 45, rnd(1, 3)], [46, 90, rnd(2, 5)]].forEach(([s, e, add], h) => {
@@ -419,6 +434,7 @@
         const pa = Math.pow(st[0].mid * mult[0], 4), pb = Math.pow(st[1].mid * mult[1], 4);
         const possA = pa / (pa + pb);
         const roll = Math.random();
+        if (h === 1 && m === 46) events.push(mk('ko', null, 'secondHalf', {}));
 
         if (roll < 0.12) {
           const a = Math.random() < possA ? 0 : 1, d = 1 - a;
@@ -426,24 +442,37 @@
           const dfn = (st[d].def * 0.6 + st[d].gk * 0.4) * mult[d];
           const pG = clamp(0.27 * Math.pow(atk / dfn, 6), 0.07, 0.6);
           const sh = shooterOf(a);
-          const o = { p: sh.n, t: N(a), o: N(d), gk: gkOf(d).n };
-          if (Math.random() < pG) {
+          const defs = active(d, ['DEF']);
+          const o = { p: sh.n, t: N(a), o: N(d), gk: gkOf(d).n, d: (defs.length ? pick(defs) : gkOf(d)).n, m: ar(sh.price || 0) };
+          const scored = Math.random() < pG;
+          const how = Math.random();
+          // نص الهجمات بتتحكي على خطوتين، والخطوة الأولى مبتكشفش النتيجة
+          const kind = how > 0.5 ? pick(KINDS) : null;
+          if (scored) {
+            const og = how < 0.03, pen = !og && how < 0.12;
+            if (pen) events.push(mk('build', a, 'buildPen', o));
+            if (kind) events.push(mk('build', a, 'build' + kind, o));
             score[a]++;
+            worst[d] = Math.max(worst[d], score[a] - score[d]);
             const helpers = active(a, ['MID', 'FWD']).filter(p => p.n !== sh.n);
             o.a = helpers.length ? pick(helpers).n : '';
-            o.sc = sc();
-            goals.push({ team: a, n: sh.n, label });
-            events.push(mk('goal', a, o.a && Math.random() < 0.6 ? C.goalAssist : C.goal, o));
+            goals.push(og ? { team: a, n: o.d, label, og } : { team: a, n: sh.n, label });
+            const ev = mk('goal', a, og ? 'ownGoal' : pen ? 'goalPen' : goalKey(a, sh, m, h, kind, o.a), o);
+            ev.text += ' ' + say('score', { sc: sc() });
+            events.push(ev);
+          } else if (how < 0.04) {
+            events.push(mk('build', a, 'buildPen', o), mk('miss', a, 'missPen', o));
+          } else if (how < 0.09) {
+            events.push(mk('build', a, 'buildVar', o), mk('var', a, 'var', o));
+          } else if (kind) {
+            const type = Math.random() < 0.55 ? 'save' : 'miss';
+            events.push(mk('build', a, 'build' + kind, o), mk(type, a, type + kind, o));
           } else {
             const r = Math.random();
-            if (r < 0.4) events.push(mk('save', a, C.save, o));
-            else if (r < 0.72) events.push(mk('miss', a, C.miss, o));
-            else if (r < 0.82) events.push(mk('post', a, C.post, o));
-            else {
-              const defs = active(d, ['DEF']);
-              o.d = defs.length ? pick(defs).n : gkOf(d).n;
-              events.push(mk('block', a, C.block, o));
-            }
+            if (r < 0.36) events.push(mk('save', a, 'save', o));
+            else if (r < 0.66) events.push(mk('miss', a, sh.price >= 25 && Math.random() < 0.35 ? 'missPricey' : 'miss', o));
+            else if (r < 0.8) events.push(mk('post', a, 'post', o));
+            else events.push(mk('block', a, 'block', o));
           }
           quiet = 0;
         } else if (roll < 0.145) {
@@ -452,10 +481,10 @@
           if (p) {
             if (booked[t].has(p.n)) {
               off[t].add(p.n); mult[t] *= 0.92;
-              events.push(mk('red', t, C.red2, { p: p.n, t: N(t) }));
+              events.push(mk('red', t, 'red2', { p: p.n, t: N(t) }));
             } else {
               booked[t].add(p.n);
-              events.push(mk('yellow', t, C.yellow, { p: p.n, t: N(t) }));
+              events.push(mk('yellow', t, 'yellow', { p: p.n, t: N(t) }));
             }
           }
           quiet = 0;
@@ -464,18 +493,26 @@
           const p = pick(active(t, ['DEF', 'MID', 'FWD']));
           if (p) {
             off[t].add(p.n); mult[t] *= 0.92;
-            events.push(mk('red', t, C.red, { p: p.n, t: N(t) }));
+            events.push(mk('red', t, 'red', { p: p.n, t: N(t) }));
           }
           quiet = 0;
         } else if (++quiet >= 6 && Math.random() < 0.3) {
           const t = Math.random() < possA ? 0 : 1;
           const p = pick(active(t, ['DEF', 'MID', 'FWD'])) || { n: 'لعيب' };
-          events.push(mk('filler', t, C.filler, { p: p.n, t: N(t), o: N(1 - t) }));
+          events.push(mk('filler', t, quietKey(t, m), { p: p.n, t: N(t), o: N(1 - t) }));
           quiet = 0;
         }
 
-        if (h === 1 && m === 86 && Math.abs(score[0] - score[1]) <= 1) events.push(mk('filler', null, C.drama, {}));
-        if (m === e + add) events.push(mk(h === 0 ? 'ht' : 'ft', null, h === 0 ? C.halftime : C.fulltime, { sc: sc() }));
+        const gap = Math.abs(score[0] - score[1]);
+        const lead = score[0] >= score[1] ? 0 : 1;
+        const o = { t: N(lead), o: N(1 - lead), sc: sc() };
+        if (h === 1 && m === 86 && gap <= 1) events.push(mk('filler', null, gap ? 'dramaTight' : 'dramaLevel', o));
+        if (m === e) events.push(mk('filler', null, 'addedTime', { add: minutesAr(add) }));
+        if (m === e + add) {
+          events.push(h === 0
+            ? mk('ht', null, gap >= 3 ? 'halfRout' : gap ? 'halfLead' : score[0] ? 'halfLevel' : 'halfGoalless', o)
+            : mk('ft', null, gap >= 3 ? 'fullRout' : gap === 2 ? 'fullClear' : gap ? 'fullTight' : 'fullDraw', o));
+        }
         frames.push({ label, events });
       }
     });
@@ -486,8 +523,8 @@
       pens = [0, 0];
       const taken = [0, 0];
       const order = [0, 1].map(i => active(i, ['FWD', 'MID', 'DEF']).sort((x, y) => y.r - x.r));
-      const pf = (type, team, tpl, o) => ({ ...mk(type, team, tpl, o), pens: [...pens] });
-      frames.push({ label: 'ترجيح', events: [pf('pens', null, C.pensStart, {})] });
+      const pf = (type, team, key, o) => ({ ...mk(type, team, key, o), pens: [...pens] });
+      frames.push({ label: 'ترجيح', events: [pf('pens', null, 'pensStart', { a: N(0), b: N(1) })] });
       for (let k = 0; k < 40; k++) {
         const t = k % 2;
         const list = order[t].length ? order[t] : [{ n: 'لعيب', r: 70 }];
@@ -496,28 +533,31 @@
         const ok = Math.random() < clamp(0.76 + (sh.r - gk.r) / 120, 0.55, 0.92);
         taken[t]++;
         if (ok) pens[t]++;
-        frames.push({ label: 'ترجيح', events: [pf(ok ? 'pen-goal' : 'pen-miss', t, ok ? C.penGoal : C.penMiss, { p: sh.n, gk: gk.n })] });
+        frames.push({ label: 'ترجيح', events: [pf(ok ? 'pen-goal' : 'pen-miss', t, ok ? 'penGoal' : 'penMiss', { p: sh.n, gk: gk.n })] });
         if (taken[0] <= 5 && taken[1] <= 5) {
           if (pens[0] > pens[1] + (5 - taken[1]) || pens[1] > pens[0] + (5 - taken[0])) break;
         } else if (taken[0] === taken[1] && pens[0] !== pens[1]) break;
       }
       if (pens[0] === pens[1]) pens[rnd(0, 1)]++; // احتياطي نادر جدًا
       winner = pens[0] > pens[1] ? 0 : 1;
-      frames.push({ label: 'ترجيح', events: [pf('ft', winner, C.pensEnd, { w: N(winner) })] });
+      frames.push({ label: 'ترجيح', events: [pf('ft', winner, 'pensEnd', { t: N(winner), o: N(1 - winner) })] });
     }
 
     // رجل الماتش: أكتر واحد جاب أجوان في الفريق الكسبان، وإلا أعلى تقييم فيه
     const tally = {};
-    goals.filter(g => g.team === winner).forEach(g => { tally[g.n] = (tally[g.n] || 0) + 1; });
+    goals.filter(g => g.team === winner && !g.og).forEach(g => { tally[g.n] = (tally[g.n] || 0) + 1; });
     const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0];
     const motm = top ? top[0] : [...T[winner].players].sort((a, b) => b.r - a.r)[0].n;
 
+    remember();
     return { frames, score: [...score], pens, winner, goals, motm };
   }
 
   /* ================= تشغيل الماتش ================= */
   const TICK = 380;
-  const HOLD = { goal: 2800, 'pen-goal': 1700, 'pen-miss': 1900, pens: 2000, red: 2000, ko: 1800, ht: 2200, ft: 2200, save: 1500, miss: 1500, post: 1600, block: 1400, yellow: 1300, filler: 1300 };
+  const HOLD = { goal: 2800, 'pen-goal': 1700, 'pen-miss': 1900, pens: 2000, red: 2000, ko: 1800, ht: 2200, ft: 2200, save: 1500, miss: 1500, post: 1600, block: 1400, yellow: 1300, filler: 1300, build: 1500, var: 2200 };
+  // الجملة الطويلة محتاجة وقت أطول عشان الحكم يلحق يقراها
+  const holdFor = ev => Math.max(HOLD[ev.type] || 1300, 600 + ev.text.length * 28);
 
   function showEvent(ev, label) {
     const sb = $('#sb');
@@ -551,7 +591,7 @@
     if (e < f.events.length) {
       const ev = f.events[e];
       showEvent(ev, f.label);
-      later(() => runFrame(k, e + 1), (HOLD[ev.type] || 1300) / speed);
+      later(() => runFrame(k, e + 1), holdFor(ev) / speed);
     } else {
       later(() => runFrame(k + 1, 0), TICK / speed);
     }
@@ -686,7 +726,7 @@
       const w = R.winner;
       const scorers = [0, 1].map(i => {
         const gs = R.goals.filter(g => g.team === i);
-        return `<div class="t${i}">${gs.length ? gs.map(g => `<p>${esc(g.n)} <span class="kicker">${g.label}'</span></p>`).join('') : '<p class="none">مفيش أجوان</p>'}</div>`;
+        return `<div class="t${i}">${gs.length ? gs.map(g => `<p>${esc(g.n)} <span class="kicker">${g.label}'${g.og ? ' · عكسي' : ''}</span></p>`).join('') : '<p class="none">مفيش أجوان</p>'}</div>`;
       }).join('');
       return `${topbar()}<section class="screen result">
         <p class="kicker" style="text-align:center">النتيجة النهائية · ${cat().name}</p>

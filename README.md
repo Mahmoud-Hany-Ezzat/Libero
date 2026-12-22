@@ -51,7 +51,8 @@ Football tic-tac-toe on a 3×3 board. Every row and column carries a condition: 
 - **Auction built for one phone**: large bid buttons per team, undo, and a "no one wants him" option.
 - **Mystery free player**: a card flip reveals each free signing, weighted so legends happen but are not guaranteed.
 - **Match engine** driven by line strength (goalkeeper, defence, midfield, attack), with red cards that weaken the team.
-- **Read-aloud commentary** in large text, with ×1 / ×2 / ×4 speed and a skip-to-result button.
+- **Egyptian commentary that follows the match**: several hundred lines written for specific situations (late winners, comebacks, hat-tricks, a free player scoring, corners, free kicks, penalties, VAR, own goals). A line does not come back until its whole group has been used, even across matches.
+- **Read-aloud text** in large type, with ×1 / ×2 / ×4 speed and a skip-to-result button.
 - **Progress survives a refresh**: game state is kept in the browser's `localStorage`.
 - **Works on any screen**: right-to-left layout and large touch targets on phones, a side-by-side layout on landscape phones, and a three-column auction on tablets and desktops. Respects reduced-motion settings.
 
@@ -94,6 +95,7 @@ index.html      Page shell and font loading
 css/style.css   Layout, theme and animations
 js/data.js      Categories and player pools
 js/app.js       Wheel, auction, match simulation and screens
+js/commentary.js  Match commentary lines, grouped by situation
 js/xo.js        مين ينفع؟: conditions, board generator, search and screens
 js/xo-data.js   مين ينفع؟ player data, loaded only when that game opens
 ```
