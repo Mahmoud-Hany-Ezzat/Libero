@@ -6,7 +6,7 @@
 
 لعبة مزاد كورة للصحاب: لفّوا العجلة، زايدوا على الأساطير، واتفرجوا على الماتش.
 
-[**▶ Play now**](https://mahmoud-hany-ezzat.github.io/Libero/)
+[**▶ Play now**](https://libero-game.vercel.app/)
 
 ![HTML](https://img.shields.io/badge/HTML-static-e34f26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)
@@ -68,10 +68,9 @@ Then open <http://localhost:5173>.
 
 ## Deployment
 
-The game is hosted on GitHub Pages from the `main` branch root. Every push to `main` is published automatically at
-<https://mahmoud-hany-ezzat.github.io/Libero/>.
+The game is hosted on Vercel at <https://libero-game.vercel.app/>. Every push to `main` is published automatically. It is a static site with no build step; `vercel.json` sets caching and headers, and `.vercelignore` lists the files left out.
 
-To host a fork: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+GitHub Pages also publishes `main` at <https://mahmoud-hany-ezzat.github.io/Libero/>. Its canonical link points to the Vercel address, so search engines treat that one as the main site.
 
 ## Customising players and categories
 
