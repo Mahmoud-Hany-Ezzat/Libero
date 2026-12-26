@@ -40,20 +40,19 @@ window.LIBERO_PLAYERS = (() => {
                     t: new Set([...t].map((c) => byChar[c])),
                     leagues: leagues
                         ? leagues.split(",").map((s) => {
-                              const [league, lr, lg, label] = s.split(":");
+                              const [league, lr, lg, version] = s.split(":");
                               return {
                                   league,
                                   r: Number(lr) || Number(r),
                                   g: lg || g,
-                                  n: label ? `${n} ${label}` : n,
+                                  version,
                               };
                           })
                         : [],
                 };
                 ids.set(id, p);
                 // القايمة مترتبة بالشهرة، فالاسم المتكرر بيروح للأشهر
-                for (const name of [n, ...p.leagues.map((l) => l.n)])
-                    if (!names.has(name)) names.set(name, p);
+                if (!names.has(n)) names.set(n, p);
                 return p;
             });
         return all;
@@ -86,7 +85,13 @@ window.LIBERO_PLAYERS = (() => {
         all.flatMap((p) =>
             p.leagues
                 .filter((l) => l.league === league && l.g === g)
-                .map((l) => ({ id: p.id, n: l.n, r: l.r, g })),
+                .map((l) => ({
+                    id: p.id,
+                    n: p.n,
+                    version: l.version,
+                    r: l.r,
+                    g,
+                })),
         );
 
     return { load, find, pool, photo: (ref) => find(ref)?.photo || "" };

@@ -16,7 +16,6 @@
         modal,
         topbar,
         teamName,
-        face,
         loadFailed,
         defaultNames,
         VIEWS,
@@ -493,7 +492,7 @@
         if (g.over) {
             const list = fits(r, c).slice(0, 10);
             d.innerHTML = `<form method="dialog" class="modal-box">${head}<p class="modal-text">أشهر الإجابات اللي كانت تنفع</p>
-        <ul class="xo-answers">${list.map((p) => `<li>${face(p)}${esc(p.n)}</li>`).join("")}</ul><div class="row"><button class="btn primary">تمام</button></div></form>`;
+        <ul class="xo-answers">${list.map((p) => `<li>${esc(p.n)}</li>`).join("")}</ul><div class="row"><button class="btn primary">تمام</button></div></form>`;
         } else {
             d.innerHTML = `<form class="modal-box">${head}
         <input type="text" class="xo-search t${g.turn}" aria-label="اسم اللعيب" placeholder="اكتب اسم اللعيب" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
@@ -511,7 +510,7 @@
                     found
                         .map(
                             (p, k) =>
-                                `<li><button type="button" data-k="${k}">${face(p)}<b>${esc(p.n)}</b><span dir="ltr">${esc(p.e)}</span></button></li>`,
+                                `<li><button type="button" data-k="${k}"><b>${esc(p.n)}</b><span dir="ltr">${esc(p.e)}</span></button></li>`,
                         )
                         .join("") +
                     (q.length > 2
@@ -624,6 +623,27 @@
         });
     };
 
+    // الاسم يكبر على قد ما الخانة تسمح، من غير ما كلمة تتقطع أو سطر يخرج برّه.
+    // المقاس نسبة من عرض الخانة (cqi)، فبيفضل مظبوط لو الشاشة لفّت
+    const pen = document.createElement("canvas").getContext("2d");
+    function fitNames() {
+        document.querySelectorAll(".xo-name").forEach((el) => {
+            pen.font = `100px ${getComputedStyle(el).fontFamily}`;
+            const widest = Math.max(
+                ...el.textContent
+                    .split(/\s+/)
+                    .map((w) => pen.measureText(w).width / 100),
+            );
+            let size = Math.min(23, 88 / widest);
+            const set = () => (el.style.fontSize = `${size.toFixed(1)}cqi`);
+            set();
+            while (el.scrollHeight > el.clientHeight && size > 9) {
+                size -= 1;
+                set();
+            }
+        });
+    }
+
     VIEWS.xo = () => {
         const g = G();
         const head = (k, axis) =>
@@ -632,9 +652,8 @@
             const c = g.cells[i],
                 [r, k] = termsOf(i);
             const where = `${label(r)} و${label(k)}`;
-            const src = c && PLAYERS.photo(c);
             const inner = c
-                ? `${src ? `<img src="${esc(src)}" alt="" onerror="this.remove()">` : ""}${markSVG(c.t)}<span class="xo-name">${esc(c.n)}</span>`
+                ? `${markSVG(c.t)}<span class="xo-name">${esc(c.n)}</span>`
                 : "";
             return `<div role="cell"><button class="xo-cell${c ? ` t${c.t} taken` : ""}${g.over?.line.includes(i) ? " win" : ""}" data-act="xoCell" data-i="${i}" ${c && !g.over ? "disabled" : ""}
         aria-label="${esc(c ? `${c.n}، ${MARKS[c.t]}، ${where}` : `خانة فاضية: ${where}`)}">${inner}</button></div>`;
@@ -659,6 +678,8 @@
     </section>`;
     };
     AFTER.xo = () => {
+        fitNames();
+        document.fonts?.ready.then(fitNames);
         if (!G().over && G().time && !deadline) startClock(); // رجوع بعد تحديث الصفحة
         tick();
         loadData().catch(() => {

@@ -83,7 +83,7 @@ name|English name|position|rating|photo|auction categories|grid conditions|fame|
 
 - **Rating and position** are filled in for the players used in the auction. The rest are empty until someone rates them. Ratings are the game's own estimates, not official figures.
 - **Photo** is a file in `img/players/`: an EA number for a `.png`, or a full file name. Empty shows the first letter of the name.
-- **Auction categories** are the `id`s from [`js/data.js`](js/data.js). A player can differ in one category with `category:rating:position:suffix`, for example `epl:76::في تشيلسي`; parts left empty use the player's main values.
+- **Auction categories** are the `id`s from [`js/data.js`](js/data.js). A player can differ in one category with `category:rating:position:version`, for example `epl:76::نسخة تشيلسي`; parts left empty use the player's main values. The version shows in brackets in the auction, and the commentary leaves it out.
 - **Grid conditions** are single-letter codes, explained by the `keys` and `alphabet` fields at the top of the file.
 - **Fame** orders the search results and sets how hard a grid board is.
 

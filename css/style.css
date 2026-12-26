@@ -883,6 +883,18 @@ body:has(.screen.home)::before {
     object-fit: contain;
     object-position: 50% 100%;
 }
+/* نسخة اللعيب بين قوسين: نسخة تشيلسي */
+.ver {
+    font-family: var(--body);
+    font-size: 0.5em;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+}
+.pl .ver {
+    font-size: 0.8em;
+    font-weight: 600;
+}
 .lot-name {
     font-family: var(--display);
     font-weight: 400;
@@ -1746,6 +1758,7 @@ body:has(.screen.home)::before {
     flex: none;
 }
 .xo-cell {
+    container-type: inline-size;
     position: relative;
     display: block;
     width: 100%;
@@ -1775,41 +1788,28 @@ body:has(.screen.home)::before {
     background: color-mix(in srgb, var(--tc) 20%, var(--surface));
     box-shadow: inset 0 0 0 2px var(--tc);
 }
-.xo-cell img {
-    position: absolute;
-    inset: 4% 12% 24%;
-    width: 76%;
-    height: 72%;
-    object-fit: contain;
-    object-position: 50% 100%;
-    border-radius: 10px;
-}
+/* علامة الفريق خلفية هادية، والاسم هو الأساس */
 .xo-cell .xo-mark {
     position: absolute;
-    inset: 8% 20% 32%;
-    width: 60%;
-    height: 60%;
-}
-.xo-cell img + .xo-mark {
-    inset: 6px 6px auto auto;
-    width: 28%;
-    height: 28%;
-    stroke-width: 8;
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
+    inset: 6%;
+    width: 88%;
+    height: 88%;
+    opacity: 0.24;
 }
 .xo-name {
     position: absolute;
-    inset: auto 2px 2px;
-    padding: 2px 4px;
-    border-radius: 0 0 12px 12px;
-    background: rgba(6, 12, 9, 0.82);
-    font-size: clamp(10px, 2.9vw, 14px);
-    font-weight: 700;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding: 4px;
+    font-family: var(--display);
+    font-weight: 400; /* الخط نفسه تقيل ومالوش وزن تاني */
+    font-size: 15cqi; /* fitNames() في xo.js بتظبطه على كل اسم */
+    line-height: 1.15;
+    text-align: center;
     overflow: hidden;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 .xo-cell.win {
     background: color-mix(in srgb, var(--accent) 24%, var(--surface));
@@ -1900,6 +1900,10 @@ body:has(.screen.home)::before {
 .xo-results button b {
     flex: 1;
     min-width: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.25;
 }
 .xo-results button [dir] {
     color: var(--muted);
@@ -1921,14 +1925,15 @@ body:has(.screen.home)::before {
     grid-template-columns: 1fr 1fr;
 }
 .xo-answers li {
-    text-align: start;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
+    display: grid;
+    place-items: center;
+    padding: 10px 8px;
     border-radius: 10px;
     background: var(--surface-2);
-    font-size: 15px;
+    font-family: var(--display);
+    font-size: 19px;
+    line-height: 1.25;
+    text-align: center;
 }
 .screen.xo .btn {
     padding-inline: 12px;

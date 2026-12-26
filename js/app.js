@@ -350,7 +350,7 @@
             type: "sold",
             winner: w,
             amount: cur.amount,
-            lot: S.lot.n,
+            lot: fullName(S.lot),
             frees: { [l]: free },
             flipped: false,
         };
@@ -368,7 +368,7 @@
         S.teams[1].players.push({ ...f1, price: 0 });
         S.reveal = {
             type: "pass",
-            lot: S.lot.n,
+            lot: fullName(S.lot),
             frees: { 0: f0, 1: f1 },
             flipped: false,
         };
@@ -394,7 +394,7 @@
         const list = t.players
             .map(
                 (p) =>
-                    `<li><span>${esc(p.n)}</span><em>${p.price ? ar(p.price) + " م" : "ببلاش"}</em></li>`,
+                    `<li><span>${esc(fullName(p))}</span><em>${p.price ? ar(p.price) + " م" : "ببلاش"}</em></li>`,
             )
             .join("");
         return `<div class="chip t${i}">
@@ -429,6 +429,12 @@
         return `<div class="bidder t${i}${turn ? " turn" : ""}"><p class="bidder-name">${turn ? '<span class="turn-tag">دوره</span>' : ""}${esc(teamName(i))} ${open === i ? "يفتح" : "يزوّد"}</p><div class="incs">${btns}</div>${note}${pass}</div>`;
     }
 
+    // النسخة (زي "نسخة تشيلسي") بتظهر في المزاد والتشكيلة بس. المعلق بيستخدم p.n لوحده
+    const fullName = (p) => (p.version ? `${p.n} (${p.version})` : p.n);
+    const nameHTML = (p) =>
+        esc(p.n) +
+        (p.version ? ` <small class="ver">(${esc(p.version)})</small>` : "");
+
     // صورة اللعيب، ولو ملوش صورة: أول حرف من اسمه
     function face(p, cls = "") {
         const src = PLAYERS.photo(p);
@@ -446,7 +452,7 @@
       <div class="card tier-${tr.c}${flipped ? " flipped" : ""}">
         <div class="card-inner">
           <div class="card-face card-back">؟</div>
-          <div class="card-face card-front">${face(p)}<h3>${esc(p.n)}</h3><p class="tier">${tr.t}</p></div>
+          <div class="card-face card-front">${face(p)}<h3>${nameHTML(p)}</h3><p class="tier">${tr.t}</p></div>
         </div>
       </div>
     </div>`;
@@ -480,7 +486,7 @@
                 return `<div class="line"><p class="line-name">${G_LINE[g]}</p>${ps
                     .map((p) => {
                         const tr = tier(p.r);
-                        return `<div class="pl">${face(p)}<span class="nm">${esc(p.n)}</span><span class="meta">${showPrice ? `<span class="price">${p.price ? ar(p.price) + " مليون" : "ببلاش"}</span>` : ""}<span class="rt tier-${tr.c}">${ar(p.r)}</span></span></div>`;
+                        return `<div class="pl">${face(p)}<span class="nm">${nameHTML(p)}</span><span class="meta">${showPrice ? `<span class="price">${p.price ? ar(p.price) + " مليون" : "ببلاش"}</span>` : ""}<span class="rt tier-${tr.c}">${ar(p.r)}</span></span></div>`;
                     })
                     .join("")}</div>`;
             })
@@ -1041,7 +1047,7 @@
         <article class="lot">
           <p class="kicker">المزاد ${ar(S.round + 1)} من ${ar(SLOTS.length)} · ${G_ONE[g]}${totG > 1 ? ` ${ar(nthG)} من ${ar(totG)}` : ""}</p>
           ${face(S.lot, "lot-photo")}
-          <h2 class="lot-name">${esc(S.lot.n)}</h2>
+          <h2 class="lot-name">${nameHTML(S.lot)}</h2>
           <div class="bid-now${cur.team != null ? " t" + cur.team : ""}">
             <span class="amount">${ar(cur.amount)}</span><span class="unit">مليون</span>
             <span class="who">${cur.team == null ? `الدور على ${esc(teamName(openTeam()))} يفتح المزاد` : "السعر مع " + esc(teamName(cur.team))}</span>
@@ -1292,7 +1298,6 @@
             modal,
             topbar,
             teamName,
-            face,
             loadFailed,
             defaultNames: DEFAULT_NAMES,
             VIEWS,
