@@ -72,20 +72,28 @@ The game is hosted on Vercel at <https://libero-game.vercel.app/>. Every push to
 
 GitHub Pages also publishes `main` at <https://mahmoud-hany-ezzat.github.io/Libero/>. Its canonical link points to the Vercel address, so search engines treat that one as the main site.
 
-## Customising players and categories
+## The player base
 
-All data lives in [`js/data.js`](js/data.js). Each category has four lines (`GK`, `DEF`, `MID`, `FWD`), written as `Name:Rating` pairs separated by `|`:
+Every game reads its players from one file, [`js/players-data.js`](js/players-data.js), through [`js/players.js`](js/players.js). Each of the roughly 4,400 players has one line, so a corrected name, rating or photo changes in every game at once:
 
-```js
-GK: 'جانلويجي بوفون:95|مانويل نوير:93|لوريس كاريوس:66'
+```
+name|English name|position|rating|photo|auction categories|grid conditions|fame|other spellings...
+محمد صلاح|Mohamed Salah|FWD|93|209331|africa,epl|*MQhjq|106|مو صلاح
 ```
 
-- Players rated **86+** are put up for auction.
-- The free-player draw leans toward lower ratings, so keep a few players under 80 in each line.
-- A new category added to the array appears on the wheel automatically.
-- Each category's `logo` (for example `'img/leagues/epl.svg'`) is shown on the wheel and the home screen. Without one, the short `mark` text (`'PL'`) is drawn in a badge instead.
+- **Rating and position** are filled in for the players used in the auction. The rest are empty until someone rates them. Ratings are the game's own estimates, not official figures.
+- **Photo** is a file in `img/players/`: an EA number for a `.png`, or a full file name. Empty shows the first letter of the name.
+- **Auction categories** are the `id`s from [`js/data.js`](js/data.js). A player can differ in one category with `category:rating:position:suffix`, for example `epl:76::في تشيلسي`; parts left empty use the player's main values.
+- **Grid conditions** are single-letter codes, explained by the `keys` and `alphabet` fields at the top of the file.
+- **Fame** orders the search results and sets how hard a grid board is.
 
-Ratings are the game's own estimates, not official figures.
+To put a player in the auction, give them a position, a rating and at least one category. Players rated **86+** in a category are put up for auction. The free-player draw leans toward lower ratings, so keep a few players under 80 in each line.
+
+A new category added to `js/data.js` appears on the wheel automatically. Its `logo` (for example `'img/leagues/epl.svg'`) is shown on the wheel and the home screen. Without one, the short `mark` text (`'PL'`) is drawn in a badge instead.
+
+Clubs and national teams come from [Wikidata](https://www.wikidata.org) (CC0), and trophy winners from Wikipedia's category lists, collected in December 2026. The data can have gaps.
+
+When you change a script, the player data or the stylesheet, raise the `?v=` numbers in the HTML files so browsers fetch the new version. The player data uses the number on `js/players.js`.
 
 ## Project structure
 
@@ -93,11 +101,12 @@ Ratings are the game's own estimates, not official figures.
 index.html      Page shell and font loading
 *.html          How to play, about and privacy pages (plain HTML, no script needed)
 css/style.css   Layout, theme and animations
-js/data.js      Categories and player pools
+js/data.js      Auction categories
+js/players.js   The shared player base: loading, lookup and photos
+js/players-data.js  All players, one line each
 js/app.js       Wheel, auction, match simulation and screens
 js/commentary.js  Match commentary lines, grouped by situation
 js/xo.js        مين ينفع؟: conditions, board generator, search and screens
-js/xo-data.js   مين ينفع؟ player data, loaded only when that game opens
 ```
 
 ## Data and privacy
@@ -109,12 +118,6 @@ On Vercel, the site uses [Vercel Web Analytics](https://vercel.com/docs/analytic
 ## SEO and sharing
 
 `index.html` carries the title, description, canonical URL, Open Graph and Twitter card tags, and `VideoGame` structured data. `robots.txt`, `sitemap.xml` and `manifest.webmanifest` sit in the root, so the game can also be added to a phone's home screen. The favicon, app icons and the 1200×630 share image (`img/og-image.png`) are drawn from the Lalezar logo. If the site moves to a new URL, update the canonical, `og:url`, `og:image`, `robots.txt` and `sitemap.xml`.
-
-## مين ينفع؟ player data
-
-`js/xo-data.js` holds about 4,400 players with their clubs and national teams from [Wikidata](https://www.wikidata.org) (CC0), and trophy winners from Wikipedia's category lists, collected in December 2026. It can have gaps. To correct a player, edit the condition codes on their line; the `keys` and `alphabet` fields at the top of the file explain them.
-
-When you change a script or the stylesheet, raise the `?v=` number in `index.html` (and in `js/xo.js` for the data file) so browsers fetch the new version.
 
 ## Logos
 
