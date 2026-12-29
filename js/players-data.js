@@ -4180,6 +4180,7 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 آرثور كايكي|Arthur Caíke|FWD||||G|14
 داني شاهين|Dani Schahin|FWD||||G|14
 باتريك مالو|Patrick Malo|DEF||||OP|14
+داودا دياكيتي|Daouda Diakité|GK||||M|14|
 إبراهيم سعيد|Ibrahim Said|DEF||||lDEFLQ_|13|
 محمود أبو السعود|Mahmoud Abou El-Saoud|GK||||DMOQ_!|13|
 شهاب الدين أحمد|Shehab El-Din Ahmed|MID||||DQ!|13|
@@ -4312,6 +4313,7 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 نوح السعداوي|Noah Sadaoui|FWD||||N|11
 خيسوس خافيير غوميز|Jesús Gómez|FWD||||P|11
 محمد مجدي قفشة||MID||||DGLNQ!|11
+شيكو بانزا|Chico Banza|FWD||||E|11|
 تكيريسوا جويل|Tchiressoua Guel|||||!8v|10|
 مصطفى عبده|Moustafa Abdou|MID||||DQ_!|10|
 رفعت الفناجيلي|Rifaat El-Fanagily|MID||||DQ_|10|
@@ -4363,6 +4365,8 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 ألكسندر ياكوبسن|Alexander Jakobsen|FWD||||OPQ|10
 آدم العبد|Adam El-Abd|DEF||||Q|10
 أحمد عبد الغني|Ahmed Abdel-Ghani|FWD||||Q|10
+ترافيس موتيابا|Travis Mutyaba|MID||||E|10|
+جيفاهير سوكاي|Xhevahir Sukaj|FWD||||F|10||زيفاهر سوكاج
 محمد يوسف|Mohamed Youssef|DEF||||DNQ_!|9|
 عادل هيكل|Adel Hekal|GK||||DQ_|9||محمد أحمد عادل هيكل
 أحمد عبد المنعم|Ahmed Abdelmonem|FWD||||DKQ|9||أحمد عبدالمنعم
@@ -4429,6 +4433,8 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 عبد الكبير الوادي|Abdelkabir El Ouadi|MID||||OP|9
 إسلام رمضان|Milo|DEF||||Q|9
 سفيان بنجديدة|Soufiane Benjdida|FWD||||D|9
+عبدو لومالا|Abdu Lumala|FWD||||G|9||عبد لومالا
+ديريك كاكوزا|Derrick Kakooza|FWD||||N|9|
 مايكل نيكويس|Michaël Niçoise|FWD||||K|8|
 محمد نجيب|Mohamed Nagieb|DEF|82|203772|egypt|DQ!|8|2003-2009:بلدية المحلة,2009-2011:اتحاد الشرطة,2011-2017:الأهلي,2019-2022:الجونة,2022-2024:الداخلية
 وليد سليمان|Walid Soliman|MID||||DNQ!|8|
@@ -4516,6 +4522,9 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 محمود عزت|Mahmoud Ezzat|DEF||||MOQ|8
 زكي عثمان|Zaki Osman|||||DQ|8
 إبراهيما كونيه|Ibrahima Koné|MID||||N|8
+ساني إيكيه كينجسلي|Sunny Ekeh Kingsley|FWD||||E|8||صني إيكيه كينغسلي
+إيمانويل أبيه|Emmanuel Apeh|FWD||||L|8|
+يايا سوماهورو|Yaya Soumahoro|MID||||P|8|
 امانويل كوم|Emmanuel Koum|||||!+x|7|
 مظهر عبد الرحمن|Mazhar Abdel Rahman|FWD||||xKMQ|7|
 محمد حمدي زكي|Mohamed Hamdy Zaky|FWD||||DFLMNOQ|7|
@@ -4609,6 +4618,9 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 أحمد ياسين|Ahmed Yassin|DEF||||Q|7
 صامويل أفوم|Samuel Afum|FWD||||OP|7
 أحمد العش||DEF||||DFP|7
+عبد الرزاق إكبوكي|Abdulrazak Ekpoki|FWD||||F|7||عبد الرزاق اكبوكي
+بيتر داو|Peter Dawo|FWD||||M|7|
+ديريك نسيبامبي|Derrick Nsibambi|FWD||||O|7|
 إدسون سيلفا|Edson Rolando Silva Sousa|MID||||kEY|6|
 شريف عبد الفضيل|Sherif Abdel-Fadil|DEF||||DFQ!|6||شريف عبدالفضيل
 أحمد صديق|Ahmad Sedik|DEF||||DFLQ!|6|
@@ -4705,6 +4717,8 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 محمد السيد|Mohamed El-Sayed|||||Q|6
 طلعت منصور|Talaat Mansour|||||EQ|6
 عبد الله ياسين|Abdallah Yaisien|MID||||M|6
+براهيما كوربيوغو|Brahima Korbeogo|DEF||||L|6|
+لورانس دو|Lawrence Doe|||||N|6|
 عبد الحميد أحمد|Abdel Hamid Ahmed|DEF||||DP|5
 عبد العزيز عبد الشافي|Abdel Aziz Abdel Shafy|FWD||||DQ!|5
 جورج آرثر|George Arthur|MID||||D|5
@@ -4808,6 +4822,12 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 إسلام طارق|Islam Tarek|GK||||Q|5
 مينيسو بوبا|Minusu Buba|FWD||||KMN|5
 نور الزمان الزموري|Nour Zamen Zammouri|DEF||||F|5
+عودة مارشال|Odah Marshall|FWD||||FN|5|
+يحيى زيد|Yahya Zayd|FWD||||F|5|
+بونور موغيشا|Bonheur Mugisha|MID||||K|5|
+دودو دوكو|Dodo Dokou|MID||||MO|5|
+ويزدوم أغبليكسو|Wisdom Agblexo|FWD||||P|5||الحكمة أغبلكسو
+سيكيرو أولاتونبوسون|Sikiru Olatunbosun|FWD||||O|5|
 أحمد عابدين|Ahmed Abdin|DEF||||D!|4
 مصطفى العش|Mostafa El Aash|DEF||||DK|4
 والتر بواليا|Walter Bwalya|FWD||||D!|4
@@ -4907,6 +4927,20 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 محمد عطوة||||||GL|4
 أكرم عبد ربه||FWD||||L|4
 كريم عادل عبد الفتاح||FWD||||KMO|4
+شادي حسين|Shady Hussein|FWD||||D!|4|
+سيميون مولاما|Simeon Mulama|MID||||F|4||سيمون مولاما
+صديق أوجولا|Sodiq Awujoola|FWD||||GO|4|
+سامادو أتيدجيكو|Samadou Attidjikou|MID||||KO|4|
+ساندا أومارو|Sanda Oumarou|MID||||K|4||ساندا عمرو
+نانا إيشون|Nana Eshun|FWD||||K|4||نانا ايشون
+أبوبكر حيدرة|Aboubacar Haïdara|MID||||KLO|4|
+جوشوا إيزوتشوكو|Joshua Izuchukwu|FWD||||LM|4|
+جافين كيزيتو|Gavin Kizito|DEF||||L|4|
+محمد رضوان|Mohamed Radwan|MID||||MQ|4|
+موزيس أودو|Moses Odo|FWD||||M|4||موسى أودو
+مويتيري نتوبو|Moitheri Ntobo|DEF||||JP|4|
+ميس كاندورب|Mees Kaandorp|FWD||||P|4|
+محمد سعد شحاتة|Mohamed Saad Shehata|||||MQ|4|
 أحمد علاء|Ahmed Alaa|DEF||||DKM|3
 محمد عبد الله الحداد|Mohamed Abdallah El Hadad|FWD||||D!|3
 مصطفى البدري|Mostafa El Badry|MID||||DO|3
@@ -5017,6 +5051,18 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 مصطفى جلال||MID||||NP|3
 شهاب محمد||DEF||||P|3
 باسم عبد العزيز||DEF||||F|3
+محمد عامر|Mohamed Amer|||||DQ|3|
+تاباني سوتو|Thabane Sutu|GK||||D|3|
+عقل جاد الله|Akel Gadallah|MID||||EQ|3|
+أوسكار لاود|Oscar Laud|FWD||||E|3|
+علي كيتونسا|Ali Kitonsa|FWD||||E|3|
+إسماعيل ديارا|Ismaïla Diarra|FWD||||F|3|
+باكاري كوليبالي|Bakary Coulibaly|FWD||||K|3|
+والاس|Walace|DEF||||L|3|
+جون أوكولي|John Okoli|FWD||||M|3|
+فنسنت دي فوني|Vincent Die Foneye|FWD||||N|3|
+عثمان واتارا|Ousmane Ouattara|DEF||||O|3|
+توفيق صقر|Tawfik Sakr|DEF||||Q|3|
 محمد أشرف بكري|Mohamed Ashraf|DEF||||D!|2
 بلال عطية|Belal Attia|MID||||D|2
 أقطاي عبد الله|Aqtay Abdallah|FWD||||DNQ|2
@@ -5156,6 +5202,15 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 محمود غالي||MID||||N|2
 محمد جابر||FWD||||K|2
 محمد رضا||||||DKL|2
+حلمي أبو المعاطي|Helmi Abou El-Maati|MID||||DKQ|2|
+محمود حسن صالح|Mahmoud Hassan Saleh|FWD||||FQ|2|
+عبد الله مجدي|Abdallah Magdy|MID||||G|2||عبدالله مجدي
+خليل محمد شاهين|Khalil Mohamed Shahin|MID||||KQ|2|
+هيرمان كاكو|Herman Kakou|MID||||KL|2|
+جاكوب نجوكو|Jacob Njoku|FWD||||M|2|
+رضا البرجيجي|Rida El Barjiji|MID||||O|2|
+حلمي مصطفى|Helmi Moustafa|||||KQ|2|
+فاروق محمود|Farouk Mahmoud|FWD||||EQ|2|
 أحمد سامي||DEF||||DF|1
 خالد الضبع||GK||||D|1
 أسامة الجزار||||||K|1
@@ -5199,5 +5254,26 @@ Marco Palestra|Marco Palestra|||||Vj|24|
 محمود الجزار||DEF||||D|1
 محمد متولي كناريا||MID||||MO|1
 هشام صلاح||DEF||||L|1
+محمد عبد الناصر|Mohamed Abdelnasser|MID||||M|1|
+عبد الله البستانجي|Abdallah Bostangy|DEF||||O|1|
+محمد فوزي|Mohamed Fawzy|GK||||F|1|
+مصطفى فوزي|Mostafa Fawzy|FWD||||D|1|
+محمد حمدي ميسي|Mohamed Hamdi Messi|MID||||DP|1|
+ريندورف هونشو|Reindorf Huncho|DEF||||D|1|
+فارس طارق|Fares Tarek|DEF||||D|1|
+أوريليان أوكو بوتا|Aurelien Oko Bota|MID||||D|1|
+محمد عاطف|Mohamed Atef|FWD||||E|1|
+محمد حمدي|Mohamed Hamdi|DEF||||E|1|
+محمد السيد|Mohamed El Sayed|MID||||E|1|
+أولي كوفي|Olié Koffi|FWD||||E|1|
+أحمد صفوت|Ahmed Safwat|MID||||E|1|
+بارون أوتشينج|Baron Ochieng|DEF||||E|1|
+عمار ياسر|Amaar Yasser|FWD||||E|1|
+محمود جابر|Mahmoud Gaber|||||F|1|
+إسحاق منساه|Isaac Mensah|MID||||L|1|
+أنس بنيودة|Anas Baniouwda|FWD||||M|1|
+تيندري راندرياناريجاونا|Tendry Randrianarijaona|MID||||N|1|
+ريتشارد بورو|Richard Boro|MID||||P|1|
+ستيفن سارفو|Stephen Sarfo|FWD||||O|1|
 `,
 };
