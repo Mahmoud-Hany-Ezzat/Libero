@@ -36,7 +36,7 @@
     const DEFAULT_NAMES = ["الفريق الأزرق", "الفريق الأحمر"];
     const INCS = [1, 5, 10];
     const STORE = "libero:v1";
-    const VERSION = "0.0.5";
+    const VERSION = "0.0.6";
     const reducedMotion = matchMedia(
         "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -81,7 +81,8 @@
     let speed = 1;
     let MATCH = null;
 
-    function newState(names, xo = null) {
+    // keep: حالة الألعاب التانية، عشان مزاد جديد ميمسحهاش
+    function newState(names, keep = {}) {
         return {
             screen: "home",
             back: null,
@@ -96,7 +97,9 @@
             handed: false,
             reveal: null,
             result: null,
-            xo,
+            xo: keep.xo || null,
+            spy: keep.spy || null,
+            who: keep.who || null,
         };
     }
     function save() {
@@ -979,6 +982,14 @@
             <button class="btn primary big" data-act="xoPlay" data-game="xo">مين ينفع؟</button>
             <p>قولوا لعيب ينفع للصف وللعمود، واللي يجمع ٣ في خط يكسب.</p>
           </div>
+          <div class="game">
+            <button class="btn primary big" data-act="whoPlay" data-game="who">مين أنا؟</button>
+            <p>أنديته بتتكشف واحد ورا التاني، واللي يعرفه بدري ياخد نقط أكتر.</p>
+          </div>
+          <div class="game">
+            <button class="btn primary big" data-act="spyPlay" data-game="spy">الجاسوس</button>
+            <p>كلكم عارفين اللعيب إلا واحد. اسألوا بعض واكشفوه.</p>
+          </div>
         </nav>
         <nav class="site-links" aria-label="صفحات الموقع"><a href="how-to-play.html">طريقة اللعب</a><a href="about.html">عن ليبرو</a><a href="privacy.html">الخصوصية</a></nav>
         <p class="version">v${VERSION}</p>
@@ -1178,12 +1189,21 @@
         });
     }
 
+    // اختيار واحد من كذا حاجة جنب بعض، في شاشات إعداد الألعاب
+    const choice = (name, legend, opts, cur) =>
+        `<fieldset class="xo-choice"><legend>${legend}</legend><div>${opts
+            .map(
+                ([v, t]) =>
+                    `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(cur) ? "checked" : ""}><span>${t}</span></label>`,
+            )
+            .join("")}</div></fieldset>`;
+
     /* ================= الأحداث ================= */
     const IN_GAME = ["teams", "auction", "lineup", "match", "result"];
     const ACTIONS = {
         home: () => {
-            // لعبة مين ينفع؟ بتحفظ حالتها لوحدها في S.xo، فمتمسحش مكان المزاد
-            if (!S.screen.startsWith("xo"))
+            // الألعاب التانية بتحفظ حالتها لوحدها (S.xo وS.spy وS.who)، فمتمسحش مكان المزاد
+            if (!/^(xo|spy|who)/.test(S.screen))
                 S.back = IN_GAME.includes(S.screen)
                     ? S.screen === "match"
                         ? "lineup"
@@ -1238,7 +1258,7 @@
         },
         rematch: () => go("match"),
         newGame: () => {
-            S = newState(S.names, S.xo);
+            S = newState(S.names, S);
             go("spin");
         },
         reset: async () => {
@@ -1250,7 +1270,7 @@
                 danger: true,
             });
             if (!yes) return;
-            S = newState(S.names, S.xo);
+            S = newState(S.names, S);
             go("spin");
         },
     };
@@ -1299,6 +1319,7 @@
             topbar,
             teamName,
             loadFailed,
+            choice,
             defaultNames: DEFAULT_NAMES,
             VIEWS,
             AFTER,

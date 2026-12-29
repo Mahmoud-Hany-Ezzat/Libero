@@ -17,6 +17,7 @@
         topbar,
         teamName,
         loadFailed,
+        choice,
         defaultNames,
         VIEWS,
         AFTER,
@@ -225,76 +226,10 @@
     const markSVG = (t) =>
         `<svg class="xo-mark t${t}" viewBox="0 0 40 40" aria-hidden="true">${t ? '<circle cx="20" cy="20" r="13"/>' : '<path d="M8 8 32 32M32 8 8 32"/>'}</svg>`;
 
-    /* ================= البيانات والبحث ================= */
+    /* ================= البيانات ================= */
     const PLAYERS = window.LIBERO_PLAYERS;
-    let DB = null; // لعيبة القاعدة المشتركة، ومعاهم الكلمات الجاهزة للبحث
-    // توحيد الكتابة: الهمزات والتشكيل واللكنات بتتشال، والتاء المربوطة هاء، والألف المقصورة ياء
-    const norm = (s) =>
-        s
-            .normalize("NFD")
-            .replace(/\p{M}|ـ/gu, "")
-            .toLowerCase()
-            .replace(/ى/g, "ي")
-            .replace(/ة/g, "ه")
-            .replace(/[^\p{L}\p{N}]+/gu, " ")
-            .trim();
-    // هيكل الكلمة من غير حروف المد، عشان "رونالدينهو" و"رونالدينيو" يطلعوا نفس اللعيب
-    const FOLD = {
-        غ: "ج",
-        ق: "ك",
-        چ: "ج",
-        ڤ: "ف",
-        پ: "ب",
-        ص: "س",
-        ث: "س",
-        ط: "ت",
-        ض: "د",
-        ذ: "ز",
-        ظ: "ز",
-        ح: "ه",
-    };
-    const bones = (s) =>
-        s.replace(/[غقچڤپصثطضذظح]/g, (c) => FOLD[c]).replace(/[اويهء]/g, "");
-
-    async function loadData() {
-        const all = await PLAYERS.load();
-        return (DB ||= all.map((p) => {
-            const words = norm([p.n, p.e, ...p.alt].join(" ")).split(" ");
-            return {
-                ...p,
-                words,
-                bones: words.map(bones),
-                flat: bones(words.join("")),
-            };
-        }));
-    }
-
-    function search(q) {
-        const parts = norm(q).split(" ").filter(Boolean);
-        if (parts.join("").length < 2) return [];
-        const thin = parts.map(bones);
-        const joined = thin.join("");
-        const exact = [],
-            loose = [],
-            names = new Set();
-        for (const p of DB) {
-            // القايمة مترتبة بالشهرة
-            if (names.has(p.n)) continue; // نفس الاسم لأكتر من لعيب: يظهر مرة، وanswer() بتقبل أي واحد فيهم
-            if (parts.every((w) => p.words.some((x) => x.startsWith(w)))) {
-                exact.push(p);
-                names.add(p.n);
-            } else if (
-                thin.every(
-                    (w) => w.length > 1 && p.bones.some((x) => x.startsWith(w)),
-                ) ||
-                (joined.length > 3 && p.flat.includes(joined))
-            ) {
-                loose.push(p);
-                names.add(p.n);
-            }
-        }
-        return [...exact, ...loose].slice(0, 7);
-    }
+    let DB = null; // لعيبة القاعدة المشتركة
+    const loadData = async () => (DB ||= await PLAYERS.load());
 
     /* ================= تكوين اللوحة ================= */
     const EGY = [
@@ -505,7 +440,7 @@
             let found = [];
             input.addEventListener("input", () => {
                 const q = input.value.trim();
-                found = search(q);
+                found = PLAYERS.search(q);
                 list.innerHTML =
                     found
                         .map(
@@ -579,14 +514,6 @@
     }
 
     /* ================= الشاشات ================= */
-    const choice = (name, legend, opts, cur) =>
-        `<fieldset class="xo-choice"><legend>${legend}</legend><div>${opts
-            .map(
-                ([v, t]) =>
-                    `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(cur) ? "checked" : ""}><span>${t}</span></label>`,
-            )
-            .join("")}</div></fieldset>`;
-
     VIEWS.xoSetup = () => {
         const g = G() || {},
             names = S().names;
